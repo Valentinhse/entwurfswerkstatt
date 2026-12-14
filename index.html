@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b4531" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1f15" media="(prefers-color-scheme: dark)">
+<title>Unterrichtsentwurf-Werkstatt</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4531'/%3E%3Cpath d='M16 27V15' stroke='%239fdcb0' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 19C10 19 6.5 14.5 6.5 8.5c6 0 9.5 4.5 9.5 10.5Z' fill='%239fdcb0'/%3E%3Cpath d='M16 16c0-5.2 3.5-8.7 9.5-8.7 0 5.2-3.5 8.7-9.5 8.7Z' fill='%23f4b73a'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Ein Werkzeug für Lehramtsstudierende der Sonderpädagogik: Man gibt Fach, Stufe, Thema und Lerngruppe ein, bekommt Ideenkarten für handlungsorientierte Stunden und lässt daraus einen ausführlichen Unterrichtsentwurf schreiben – Sachanalyse, Didaktische Rekonstruktion, Ziele, Unterrichtsskizze als Tabelle und Reflexion. Alle Abschnitte sind bearbeitbar und lassen sich für Word kopieren oder als Word-Datei speichern. Grüner Kopfbereich, weiße Karten. Auch: Unterrichtsplanung, Stundenentwurf, Lesson-Plan-Generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14211a;--mute:#4f6157;--line:#d6e0d9;--panel:#eef4ef;--card:#ffffff;--band:#1b4531;--leaf:#257047;--leafink:#ffffff;--sunsoft:#fff0c4;--err:#b3261e;--bandink:#f2f8f3;--sun:#f4b73a;--r:14px}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0d1611);--ink:light-dark(#14211a,#e6eee8);--mute:light-dark(#4f6157,#9db1a4);--line:light-dark(#d6e0d9,#26362d);--panel:light-dark(#eef4ef,#142019);--card:light-dark(#ffffff,#111c16);--band:light-dark(#1b4531,#0a1f15);--leaf:light-dark(#257047,#73c793);--leafink:light-dark(#ffffff,#0b1d13);--sunsoft:light-dark(#fff0c4,#4b3b10);--err:light-dark(#b3261e,#ff8a80);}}
+@supports not (color:light-dark(#000,#fff)){:root{color-scheme:light}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0 0 .7em}
+a{color:inherit}
+button,.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--leaf)}
+button:disabled{opacity:.55;cursor:default}
+button.pri,.btn.pri{background:var(--leaf);border-color:var(--leaf);color:var(--leafink)}
+button.sun{background:var(--sun);border-color:var(--sun);color:#1d1606}
+button.quiet{border-color:transparent;background:transparent;padding-inline:10px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 25%,transparent)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:12px}
+label>input,label>select,label>textarea{margin-top:5px;color:var(--ink);font-weight:400}
+details>summary{cursor:pointer;font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}
+mark{background:var(--sunsoft);color:inherit;padding:0 3px;border-radius:4px}
+
+/* header */
+.top{background:var(--band);color:var(--bandink)}
+claude-header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:60px;--claude-color:#f2f8f3;--claude-background:rgba(255,255,255,.1);--claude-radius:999px;--claude-height:40px;--claude-font-family:Figtree,sans-serif}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;margin-right:auto;padding:8px 0}
+.brand svg{width:26px;height:26px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;color:#d5e6da}
+.tabs a:hover{background:rgba(255,255,255,.08)}
+.tabs a[aria-current=page]{background:#f2f8f3;color:#163a29}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:18px 0 30px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);color:#fff}
+.hero p{max-width:60ch;margin:12px 0 0;font-size:17px;color:#d5e6da}
+.hero svg{width:clamp(150px,20vw,230px);height:auto}
+body:not([data-v=ideen]) .hero{display:none}
+@media(max-width:640px){
+claude-header{gap:2px 8px;min-height:0;padding-top:6px}
+.brand{font-size:16px;padding:6px 0}
+.keybtn{order:2;min-height:38px;padding:5px 12px;font-size:14px}
+.tabs{order:3;flex:1 1 100%;flex-wrap:nowrap;gap:2px;margin:2px 0 10px}
+.tabs a{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:9px 6px;min-height:42px}
+.hero{grid-template-columns:1fr;padding:2px 0 18px}
+.hero svg{display:none}
+.hero h1{font-size:27px}
+.hero p{font-size:15px;margin-top:8px}
+main{padding-top:18px}
+}
+@media(max-width:345px){.km{display:none}}
+
+#noai{background:var(--sunsoft);padding:12px 0;font-weight:500}
+#noai .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.keybtn{gap:0;min-height:40px;padding:7px 14px;font-size:15px;background:transparent;color:#d5e6da;border-color:rgba(255,255,255,.3)}
+.keybtn:hover{border-color:#f2f8f3}
+.keyp{background:var(--panel);border-bottom:1px solid var(--line);padding:24px 0}
+.keyp h2{font-size:28px}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.keyp p{max-width:72ch}
+.krow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;max-width:760px}
+.krow input{flex:1 1 280px}
+.ok{color:var(--leaf);font-weight:600}
+.models{border:0;padding:0;margin:18px 0 10px}
+.models legend{font-weight:700;margin-bottom:8px;padding:0}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-bottom:8px}
+.mopt{display:block;margin:0;padding:12px 14px 12px 40px;position:relative;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);font-weight:400;font-size:15px;cursor:pointer}
+.mopt:hover{border-color:var(--leaf)}
+.mopt:has(input:checked){border-color:var(--leaf);box-shadow:0 0 0 2px var(--leaf)}
+.mopt input{position:absolute;left:14px;top:15px;width:18px;height:18px;min-height:0;margin:0;accent-color:var(--leaf)}
+.mopt b{display:block;font-size:16px}
+.mopt .pr{display:block;font-weight:600;color:var(--leaf);margin:2px 0 4px}
+.mopt .ds{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.mopt .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--sunsoft);font-size:12px;font-weight:700;vertical-align:2px}
+
+/* ideen view */
+main{padding:28px 0 64px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:920px){.grid2{grid-template-columns:minmax(0,370px) minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:var(--r);padding:20px}
+.panel h2{font-size:26px;margin-bottom:6px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:0 12px}
+.row3{display:grid;grid-template-columns:1.15fr .95fr 1.2fr;gap:0 10px}
+.row3 select{padding-right:4px}
+@media(max-width:380px){.row3{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.more{margin:0 0 14px}
+.more>summary{font-size:14px;color:var(--mute)}
+.more[open]>summary{margin-bottom:10px}
+.more label:last-child{margin-bottom:0}
+.chips button{min-height:34px;padding:4px 11px;font-size:13.5px;font-weight:500;border-width:1px;background:var(--card)}
+.chips button::before{content:"+";color:var(--leaf);font-weight:700}
+.exnote{background:var(--sunsoft);border-radius:8px;padding:6px 10px;font-size:14px;margin-bottom:14px}
+.ihead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ihead h2{font-size:clamp(28px,3.4vw,38px)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.status{font-weight:500;margin:4px 0 12px}
+.status:empty{display:none}
+.status.bad{color:var(--err)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.idea{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.idea.ex{border-style:dashed}
+.idea h3{font-size:22px}
+.idea p{margin:0}
+.itop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.chip.z{background:var(--leaf);color:var(--leafink)}
+.frage{font-family:"Young Serif",Georgia,serif;font-size:18px;line-height:1.3;padding:10px 14px;border-radius:12px 12px 12px 3px;background:var(--sunsoft)}
+.idea dl{margin:8px 0 0;display:grid;gap:2px}
+.idea dt{font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
+.idea dd{margin:0;font-size:15px}
+.niv{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.niv li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14.5px;align-items:start}
+.niv b{display:block;font-size:12.5px;line-height:1.25;color:var(--mute);border-left:4px solid var(--leaf);padding-left:7px}
+.niv li:nth-child(1) b{border-color:color-mix(in srgb,var(--leaf) 30%,transparent)}
+.niv li:nth-child(2) b{border-color:color-mix(in srgb,var(--leaf) 55%,transparent)}
+.niv li:nth-child(3) b{border-color:color-mix(in srgb,var(--leaf) 80%,transparent)}
+.iact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.iact .pri{flex:1}
+.pin[aria-pressed=true]{background:var(--sunsoft);border-color:var(--sun)}
+.own{margin-top:20px}
+.own summary{font-size:17px}
+.own[open] summary{margin-bottom:14px}
+.ghost{border:1.5px dashed var(--line);border-radius:var(--r);padding:18px;color:var(--mute);min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* entwurf view */
+.empty{max-width:720px;margin:20px auto;text-align:center}
+.empty h2{font-size:34px;margin-bottom:10px}
+.empty ol{text-align:left;margin:22px 0;padding:0;list-style:none;display:grid;gap:10px}
+.empty li{background:var(--panel);border-radius:12px;padding:12px 16px}
+.empty li b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:18px}
+.ehead{display:grid;gap:4px;margin-bottom:6px}
+.ehead input.big{font-family:"Young Serif",Georgia,serif;font-size:clamp(26px,3.6vw,40px);line-height:1.15;border-color:transparent;padding:4px 8px;margin-left:-8px;background:transparent}
+.ehead input.big:hover{border-color:var(--line)}
+.ehead label{margin:0}
+.ehead .frage-in{font-size:18px}
+.meta{color:var(--mute);font-size:15px;margin:2px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.actions .grow{flex:1 1 0}
+.sm{display:none}
+@media(max-width:600px){
+.actions{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+.actions .grow,.actions .lg{display:none}.actions .sm{display:inline}
+#b-all{grid-column:1/-1}#b-all:has(+ #b-stop:not([hidden])){grid-column:1}
+#b-copy:has(+ #b-docx[hidden]){grid-column:1/-1}
+}
+.note{margin:0 0 12px}
+.strip{list-style:none;margin:16px 0 10px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.strip button{width:100%;min-height:0;border:0;border-radius:0;background:none;padding:0;display:grid;gap:6px;justify-items:stretch;justify-content:stretch;align-content:start;font-weight:600;font-size:12.5px;color:var(--mute);text-align:left}
+.strip i{display:block;height:9px;border-radius:9px;background:var(--line)}
+.strip .done i{background:var(--leaf)}
+.strip .busy i{background:var(--sun);animation:pulse 1.1s ease-in-out infinite}
+.strip .err i{background:var(--err)}
+.strip .done{color:var(--ink)}
+.strip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .no{display:none}
+@media(max-width:600px){
+html{scroll-padding-top:68px}
+.strip{position:sticky;top:0;z-index:5;gap:5px;margin:12px calc(-1*max(4vw,16px)) 12px;padding:10px max(4vw,16px) 4px;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.strip button{min-height:40px;gap:5px;text-align:center;font-size:13px}
+.strip .nm{display:none}.strip .no{display:block}
+}
+@keyframes pulse{50%{opacity:.4}}
+.deck{margin:0 0 20px}
+.deck>summary{font-size:14px;color:var(--mute)}
+.deck[open]{background:var(--panel);border-radius:var(--r);padding:16px 20px}
+.deck[open]>summary{margin-bottom:14px}
+h2.grp{font-size:clamp(26px,3vw,34px);margin:40px 0 0;padding-top:24px;border-top:3px solid var(--ink)}
+.sec{padding:26px 0;border-top:1px solid var(--line)}
+h2.grp+.sec{border-top:0}
+.shead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.shead h2{font-size:clamp(24px,2.6vw,30px)}
+.shead .num{color:var(--leaf)}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap}
+.hint{margin:10px 0 14px;font-size:14.5px;color:var(--mute);max-width:78ch}
+.hint summary{font-weight:600;font-size:14px}
+.hint p{margin:6px 0 0}
+.body{max-width:78ch;font-size:16.5px}
+#b-skizze{max-width:none}
+.body h3{font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:17.5px;margin:1.2em 0 .35em}
+.body h3:first-child{margin-top:0}
+.body ul,.body ol{padding-left:1.3em;margin:0 0 .8em}
+.body li{margin-bottom:.3em}
+.body .ph{color:var(--mute);font-style:italic}
+.body .err{color:var(--err);font-weight:600}
+.think{color:var(--mute);font-weight:500}
+.think::after,.caret::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-align:-2px;background:var(--sun);border-radius:2px;animation:pulse 1s infinite}
+textarea.edit{min-height:320px;font-size:16px}
+.rev{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:12px;max-width:78ch;background:var(--panel);border-radius:var(--r)}
+.rev input{flex:1 1 260px}
+.notes{max-width:78ch;margin-bottom:14px}
+.skz .sf{font-family:"Young Serif",Georgia,serif;font-size:21px;line-height:1.3;padding:12px 16px;background:var(--sunsoft);border-radius:12px;max-width:78ch}
+.skz .lab{display:block;font-family:Figtree,sans-serif;font-size:13px;font-weight:700;color:var(--mute)}
+.skz ul.tz{list-style:none;padding:0;margin:8px 0 14px;max-width:78ch}
+.skz ul.tz li{margin-bottom:4px}
+.skz ul.tz b{color:var(--leaf);margin-right:4px}
+table.sk{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:6px}
+table.sk th{background:var(--panel);text-align:left;font-size:13px;padding:9px 8px;vertical-align:bottom}
+table.sk td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;white-space:pre-line}
+table.sk td:first-child{white-space:nowrap;font-weight:600}
+table.sk td:nth-child(2){font-weight:600}
+table.sk [contenteditable]{background:var(--sunsoft);outline-offset:-2px}
+@media(min-width:601px){table.sk{min-width:880px}table.sk th:nth-child(3){width:30%}table.sk th:nth-child(6){width:22%}}
+.warn{color:var(--err);font-weight:600}
+.after h3{font-family:Figtree,sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
+
+/* saved */
+.saved{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:8px}
+.saved h3{font-size:21px}
+.prog{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:220px}
+.prog i{height:7px;border-radius:7px;background:var(--line)}
+.prog i.on{background:var(--leaf)}
+.saved .iact{margin-top:6px}
+.sure{background:var(--err)!important;border-color:var(--err)!important;color:#fff!important}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;z-index:9;width:max-content;max-width:calc(100% - 32px);text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;font-size:12px;color:var(--mute)}.stack td:empty{display:none}table.sk.stack td{border:0;padding:3px 0;padding-inline-start:8em}table.sk tr{border-top:1px solid var(--line)}
+table.sk.stack tr{grid-template-columns:auto minmax(0,1fr);gap:3px 12px;padding-block:14px}
+table.sk.stack td{grid-column:1/-1;font-size:14.5px;padding-inline-start:100px}
+table.sk.stack td::before{width:92px;margin-inline-start:-100px}
+table.sk.stack td:nth-child(-n+2){padding-inline-start:0;font-size:16.5px;font-weight:700}
+table.sk.stack td:nth-child(-n+2)::before,table.sk.stack td.del::before{content:none}
+table.sk.stack td:nth-child(1){grid-column:1;color:var(--leaf)}
+table.sk.stack td:nth-child(2){grid-column:2}
+table.sk.stack td[contenteditable]{font-size:16px;padding-block:7px;padding-inline-end:6px;border-radius:6px;min-width:3.5em}
+table.sk.stack td[contenteditable]:empty{display:flow-root;min-height:2.3em}
+table.sk.stack td.del{display:block;padding:0}
+}
+@media(pointer:coarse){
+details>summary{padding-block:10px}
+.more{margin-bottom:6px}.more[open]>summary{margin-bottom:4px}
+.chips{gap:8px}.chips button{min-height:40px;font-size:14.5px;padding-inline:13px}
+.hint{margin:2px 0 8px}.deck{margin-bottom:10px}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-v="ideen">
+<header class="top">
+  <div class="wrap">
+    <claude-header>
+      <a class="brand" href="#ideen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V14" stroke="#9fdcb0" stroke-width="2.6" stroke-linecap="round"/><path d="M16 18C9 18 5 13 5 6c7 0 11 5 11 12Z" fill="#9fdcb0"/><path d="M16 15c0-6 4-10 11-10 0 6-4 10-11 10Z" fill="#f4b73a"/></svg>Entwurfswerkstatt</a>
+      <nav class="tabs" aria-label="Bereiche">
+        <a href="#ideen" data-v="ideen">Ideen</a>
+        <a href="#entwurf" data-v="entwurf">Entwurf</a>
+        <a href="#gespeichert" data-v="gespeichert">Meine Entwürfe</a>
+      </nav>
+      <button type="button" id="b-key" class="keybtn" aria-expanded="false" aria-controls="keypanel" hidden>API-Key</button>
+    </claude-header>
+    <div class="hero">
+      <div>
+        <h1>Unterrichtsentwurf-Werkstatt</h1>
+        <p>Ideen für deine Stunde finden und daraus den ausführlichen Entwurf nach dem Leitfaden der PH Ludwigsburg schreiben lassen.</p>
+      </div>
+      <svg viewBox="0 0 230 160" aria-hidden="true">
+        <ellipse cx="115" cy="148" rx="96" ry="8" fill="#000" opacity=".22"/>
+        <circle cx="190" cy="30" r="15" fill="#f4b73a"/>
+        <path d="M115 70 Q66 54 16 66 L16 140 Q66 128 115 142Z" fill="#f6f2e6"/>
+        <path d="M115 70 Q164 54 214 66 L214 140 Q164 128 115 142Z" fill="#e6e0cf"/>
+        <path d="M115 70 Q66 54 16 66 L16 72 Q66 60 115 76Z" fill="#fff" opacity=".6"/>
+        <g stroke="#b9c7bd" stroke-width="2" stroke-linecap="round" fill="none"><path d="M30 86 Q62 78 100 88"/><path d="M30 100 Q62 92 100 102"/><path d="M30 114 Q62 106 100 116"/><path d="M130 88 Q168 78 200 86"/><path d="M130 102 Q168 92 200 100"/></g>
+        <rect x="135" y="108" width="22" height="16" rx="3" fill="#f4b73a" opacity=".85"/>
+        <path d="M115 76 C114 54 118 40 115 20" stroke="#6fc48f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M115 48 C94 46 80 32 82 16 C100 16 113 30 115 48Z" fill="#6fc48f"/>
+        <path d="M115 48 C102 42 92 30 90 20" stroke="#4f9e6c" stroke-width="2" fill="none"/>
+        <path d="M116 36 C130 24 148 22 158 32 C146 44 128 46 116 36Z" fill="#a9e2b8"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<div id="noai" hidden><div class="wrap"><span id="noai-t">Die Schreibfunktionen brauchen Claude: Öffne diese Seite auf claude.ai, während du angemeldet bist. Ansehen und Bearbeiten geht auch so.</span><button type="button" id="b-noai" class="pri" hidden>API-Key eintragen</button></div></div>
+<section id="keypanel" class="keyp" hidden aria-label="Claude-API-Key">
+  <div class="wrap">
+    <div class="khead"><h2>Claude-API-Key</h2><button type="button" id="b-kclose" class="quiet">Schließen</button></div>
+    <p>Den Key bekommst du in der Anthropic Console unter „API Keys“. Er bleibt in diesem Browser und geht nur an Anthropic.</p>
+    <div class="krow">
+      <input id="k-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-…" aria-label="API-Key">
+      <button type="button" id="b-ksave" class="pri">Speichern und prüfen</button>
+      <button type="button" id="b-kdel">Entfernen</button>
+    </div>
+    <p id="k-status" class="small" aria-live="polite"></p>
+    <fieldset class="models">
+      <legend>Welches Modell schreibt?</legend>
+      <div id="k-models" class="mgrid"></div>
+      <p class="small">Die Preise sind grobe Schätzungen. Den echten Verbrauch zeigt der Zähler.</p>
+    </fieldset>
+    <p class="small"><span id="k-usage"></span> <button type="button" id="b-kreset" class="quiet">Zähler zurücksetzen</button></p>
+  </div>
+</section>
+
+<main>
+<section id="v-ideen" class="view">
+  <div class="wrap grid2">
+    <form id="rahmen" class="panel" autocomplete="off">
+      <h2>Deine Stunde</h2>
+      <p class="exnote" id="exform" hidden>Beispielangaben – überschreibe sie mit deiner Lerngruppe.</p>
+      <div class="row2">
+        <label>Fach<select id="f-fach">
+          <option value="Sachunterricht">Sachunterricht</option>
+          <option value="BNT">BNT</option>
+          <option value="Biologie">Biologie</option>
+          <option value="AES">AES</option>
+          <option value="anders">Anderes Fach …</option>
+        </select></label>
+        <label>Stufe<select id="f-stufe">
+          <option>Grundstufe</option>
+          <option>Hauptstufe</option>
+          <option>Berufsschulstufe</option>
+        </select></label>
+      </div>
+      <label id="l-fachfrei" hidden>Welches Fach?<input id="f-fachfrei" placeholder="z. B. Deutsch, Mathematik, Kunst"></label>
+      <label>Thema oder Interesse<input id="f-thema" placeholder="z. B. Igel, Kresse, Wasser – leer lassen für Vorschläge"></label>
+      <div class="row3">
+        <label>Dauer<select id="f-dauer"><option value="45">45 Min.</option><option value="60">60 Min.</option><option value="90">90 Min.</option></select></label>
+        <label>Schüler*innen<input id="f-anzahl" type="number" min="1" max="30" inputmode="numeric"></label>
+        <label>Alter<input id="f-alter" placeholder="z. B. 9–11"></label>
+      </div>
+      <label>Lerngruppe<textarea id="f-gruppe" rows="6" placeholder="Kommunikation, Lesen, Motorik, Aufmerksamkeit, Interessen …"></textarea></label>
+      <details class="more">
+        <summary>Typische Merkmale einfügen</summary>
+        <div class="chips" id="chips"></div>
+      </details>
+      <details class="more" id="more-f">
+        <summary>Weitere Angaben: Raum, Anlass, Ausführlichkeit</summary>
+        <label>Vor Ort<input id="f-ort" placeholder="Räume, Material, weitere Erwachsene"></label>
+        <label>Jahreszeit oder Anlass<input id="f-anlass" placeholder="z. B. Herbst, Projektwoche"></label>
+        <label>Ausführlichkeit<select id="f-tier">
+          <option value="complex">Gründlich – beste Qualität, dauert länger</option>
+          <option value="default">Zügig – schneller, etwas knapper</option>
+        </select></label>
+      </details>
+      <button type="submit" id="b-ideen" class="pri" style="width:100%">Ideen finden</button>
+    </form>
+
+    <div>
+      <div class="ihead">
+        <h2>Ideen</h2>
+        <div class="btns">
+          <button type="button" id="b-mehr" hidden>Mehr Ideen</button>
+          <button type="button" id="b-istop" hidden>Stopp</button>
+        </div>
+      </div>
+      <p id="i-status" class="status" aria-live="polite"></p>
+      <div id="i-list" class="cards"></div>
+      <details class="own panel">
+        <summary>Ich habe schon eine eigene Idee</summary>
+        <label>Titel<input id="o-titel" placeholder="z. B. Wir säen Kresse"></label>
+        <label>Worum geht es, was sollen die Schüler*innen tun?<textarea id="o-text" rows="3"></textarea></label>
+        <button type="button" id="b-own" class="pri">Diese Idee ausarbeiten</button>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="v-entwurf" class="view" hidden>
+  <div class="wrap">
+    <div id="e-empty" class="empty">
+      <h2>Noch kein Entwurf geöffnet</h2>
+      <p>Wähle bei den Ideen eine Karte und klicke „Ausarbeiten“, oder öffne einen gespeicherten Entwurf. So ist der ausführliche Entwurf nach dem Leitfaden aufgebaut:</p>
+      <ol>
+        <li><b>1) Sachanalyse</b><br>Der fachliche Kern, belegt mit Primärquellen.</li>
+        <li><b>2) Didaktische Rekonstruktion</b><br>Fachliche Klärung, Lernendenperspektiven, Didaktische Strukturierung, Kompetenzen und Ziele.</li>
+        <li><b>3) Unterrichtsskizze</b><br>Stundenfrage, Ziele und der Verlauf als Tabelle.</li>
+        <li><b>4) Reflexion</b><br>Nach der Stunde, im Dreischritt nach dem Ludwigsburger Reflexionsmodell.</li>
+      </ol>
+      <a class="btn pri" href="#ideen">Zu den Ideen</a>
+    </div>
+    <div id="e-main" hidden>
+      <div class="ehead">
+        <label for="e-titel" class="small">Thema</label>
+        <input id="e-titel" class="big">
+        <label class="small">Stundenfrage<input id="e-frage" class="frage-in"></label>
+        <p class="meta" id="e-meta"></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="b-all" class="pri">Ganzen Entwurf schreiben</button>
+        <button type="button" id="b-stop" class="sun" hidden>Stopp</button>
+        <span class="grow"></span>
+        <button type="button" id="b-copy"><span class="lg">Für Word kopieren</span><span class="sm">Kopieren</span></button>
+        <button type="button" id="b-docx" hidden><span class="lg">Als Word-Datei speichern</span><span class="sm">Word-Datei</span></button>
+      </div>
+      <p id="e-status" class="status" aria-live="polite"></p>
+      <ol id="strip" class="strip"></ol>
+      <p class="small note">Vorschläge von Claude: Fakten prüfen, <mark>[gelb markierte Stellen]</mark> ergänzen und an deine Klasse anpassen.</p>
+      <details class="deck">
+        <summary>Deckblatt-Angaben</summary>
+        <div class="row2">
+          <label>Name<input id="d-name"></label>
+          <label>Datum der Stunde<input id="d-datum" placeholder="z. B. 19.01.2027"></label>
+          <label>Schule<input id="d-schule"></label>
+          <label>Klasse<input id="d-klasse"></label>
+          <label>Ausbildungslehrkraft<input id="d-mentor"></label>
+          <label>Dozent*in<input id="d-dozent"></label>
+        </div>
+      </details>
+      <div id="secs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-gespeichert" class="view" hidden>
+  <div class="wrap">
+    <div class="ihead"><h2>Meine Entwürfe</h2></div>
+    <p id="g-note" class="small"></p>
+    <div id="g-list" class="cards"></div>
+  </div>
+</section>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const clean=x=>JSON.parse(JSON.stringify(x));
+const KEY='uew.v1';
+let L={};
+try{L=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){L={}}
+L.drafts=L.drafts||{};
+let lsT=0;
+const lsFlush=()=>{if(!lsT)return;clearTimeout(lsT);lsT=0;try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+const lsSave=()=>{clearTimeout(lsT);lsT=setTimeout(lsFlush,300)};
+/* Wer den Tab direkt nach einer Änderung schließt, verliert sie nicht. */
+addEventListener('pagehide',lsFlush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lsFlush()});
+
+const FACH={Sachunterricht:'Sachunterricht',BNT:'BNT – Biologie, Naturphänomene und Technik',Biologie:'Biologie',AES:'AES – Alltagskultur, Ernährung, Soziales'};
+const fachName=f=>f.fach==='anders'?(f.fachfrei||'anderes Fach'):(FACH[f.fach]||f.fach);
+const CHIPS=['nutzt Talker oder Sprachausgabe','kommuniziert mit Gebärden','orientiert sich an Bildsymbolen (METACOM)','liest einzelne Wörter','sitzt im Rollstuhl','im Autismus-Spektrum, braucht feste Abläufe','kurze Aufmerksamkeitsspanne','basal-perzeptiver Zugang','sehbeeinträchtigt','hörbeeinträchtigt','zweite Kraft im Raum'];
+const season=()=>{const m=new Date().getMonth();return m<2||m===11?'Winter':m<5?'Frühling':m<8?'Sommer':'Herbst'};
+const EXFORM={fach:'Sachunterricht',fachfrei:'',stufe:'Grundstufe',thema:'Vögel im Winter',dauer:'45',anzahl:'7',alter:'8–11 Jahre',
+gruppe:'- 2 Schüler*innen kommunizieren mit Talker bzw. Gebärden\n- 3 erlesen einzelne Wörter, die anderen orientieren sich an Bildsymbolen (METACOM)\n- 1 Schüler*in im Rollstuhl, Feinmotorik eingeschränkt\n- 1 Schüler*in im Autismus-Spektrum, braucht feste Abläufe\n- großes Interesse an Tieren, kurze Aufmerksamkeitsspanne',
+ort:'',anlass:'Winter',tier:'complex'};
+const EXIDEAS=[
+{ex:1,titel:'Futter-Detektive: Was fressen Vögel im Winter?',stundenfrage:'Was fressen die Vögel, wenn es kalt ist?',zugang:'Untersuchen und Sortieren',sinne:['sehen','tasten','riechen'],ablauf:'Die Schüler*innen untersuchen echte Futtersorten (Sonnenblumenkerne, Haferflocken, Apfel, Rosinen, Brot) mit Händen und Lupe und sortieren sie in zwei Körbe: „gut für Vögel“ und „nicht gut“. Zum Schluss füllen sie gemeinsam ein Futterhaus für den Schulhof.',kern:'Vögel, die im Winter hierbleiben, finden weniger Nahrung. Körnerfresser wie Meisen und Finken brauchen anderes Futter als Weichfutterfresser wie Amseln; Brot ist ungeeignet.',material:'Futtersorten in Schalen, Lupen, zwei Körbe mit Bildsymbolen, Bildkarten Meise, Amsel, Spatz, Futterhaus',lebenswelt:'Futterhaus auf dem Schulhof oder zu Hause, Vögel vor dem Fenster',diff:{basal:'Körner und Haferflocken mit den Händen spüren, rieseln lassen, Apfel riechen',konkret:'echte Futtersorten den Körben zuordnen',anschaulich:'Fotos der Futtersorten den Vogel-Bildkarten zuordnen',abstrakt:'Wortkarten „Körnerfresser“ und „Weichfutterfresser“ zuordnen und begründen'},stolperstein:'Nussallergien vorher abklären; Brot und Gesalzenes als „nicht gut“ besprechen.'},
+{ex:1,titel:'Warum frieren Vögel nicht?',stundenfrage:'Wie bleiben Vögel im Winter warm?',zugang:'Versuch',sinne:['tasten','sehen'],ablauf:'Zwei Gläser mit warmem Wasser: Eines steckt in einem Socken voller Federn, eines bleibt frei. Nach zehn Minuten fühlen die Schüler*innen, welches Glas noch warm ist, und vergleichen mit dem Foto einer aufgeplusterten Meise.',kern:'Federn schließen Luft ein. Die Luftschicht isoliert und hält die Körperwärme; beim Aufplustern wird sie dicker.',material:'2 Gläser, warmes Wasser, Socken mit Daunenfedern, Thermometer mit Farbskala, Fotos aufgeplusterter Vögel',lebenswelt:'Die eigene Winterjacke hält auch mit Luftpolstern warm.',diff:{basal:'Federn auf Hand und Wange spüren, warmes und kaltes Glas fühlen',konkret:'selbst den Federsocken über das Glas ziehen und vergleichen',anschaulich:'Ergebnis mit Bildkarten „warm“ und „kalt“ festhalten',abstrakt:'Satz ergänzen: Federn halten warm, weil …'},stolperstein:'Wassertemperatur vorher prüfen; Federallergien abklären.'},
+{ex:1,titel:'Wer kommt ans Futterhaus?',stundenfrage:'Welche Vögel besuchen unser Futterhaus?',zugang:'Beobachtung',sinne:['sehen','hören'],ablauf:'Die Klasse beobachtet am Fenster das Futterhaus und hört Vogelstimmen. Auf einem Beobachtungsbogen mit Fotos setzen die Schüler*innen für jeden Besuch einen Punkt bei Meise, Amsel oder Spatz.',kern:'Vogelarten lassen sich an Merkmalen wie Größe, Farbe und Schnabelform unterscheiden.',material:'Futterhaus am Fenster, Ferngläser, Beobachtungsbogen mit Fotos, Klebepunkte, Aufnahmen von Vogelstimmen',lebenswelt:'Vögel auf dem Schulweg und im Garten wiedererkennen',diff:{basal:'Vogelstimmen hören, ein Federbüschel ertasten',konkret:'Klebepunkt bei der passenden Vogelkarte setzen',anschaulich:'Strichliste mit Fotos führen',abstrakt:'Auswerten: Welcher Vogel kam am häufigsten?'},stolperstein:'Beobachten braucht Geduld – ein kurzes Video bereithalten, falls keine Vögel kommen.'}];
+
+const LIT=`Gropengießer, H. & Kattmann, U. (2026). Didaktische Rekonstruktion. In H. Gropengießer & U. Harms (Hrsg.), Fachdidaktik Biologie (2. Aufl., S. 36–47). Aulis.
+Hammann, M. & Asshoff, R. (2023). Schülervorstellungen im Biologieunterricht. Ursachen für Lernschwierigkeiten. Klett Kallmeyer.
+Kattmann, U. (Hrsg.) (2017). Biologie unterrichten mit Alltagsvorstellungen. Didaktische Rekonstruktion in Unterrichtseinheiten. Klett Kallmeyer.
+Schaal, So., Meissner, M. & Schaal, St. (2022). Reflexive Unterrichtspraxis in der Lehrkräftebildung – Fachdidaktische Reflexion im Lehr-Lern-Labor fördern. Lehrerbildung auf dem Prüfstand, 15(1), 154–174.
+Weitzel, H. & Schaal, S. (Hrsg.) (2020). Biologie unterrichten: planen, durchführen, reflektieren (6. Aufl.). Cornelsen Scriptor.`;
+
+const ROLE=`Du bist eine erfahrene Sonderpädagogin für den Förderschwerpunkt geistige Entwicklung und Fachdidaktikerin für Biologie und Sachunterricht. Du unterstützt Lehramtsstudierende der PH Ludwigsburg beim ausführlichen Unterrichtsentwurf nach dem Leitfaden des Instituts für Biologie (Didaktische Rekonstruktion nach Kattmann & Gropengießer, Ludwigsburger Reflexionsmodell). Die Stunde findet an einem SBBZ mit Förderschwerpunkt geistige Entwicklung in Baden-Württemberg statt (Bildungsplan 2022).
+
+Leitideen für den Förderschwerpunkt geistige Entwicklung:
+- handlungsorientiert, mit realen Gegenständen und Lebewesen, mehrere Sinne ansprechen
+- Lebensweltbezug, Selbstbestimmung und Teilhabe
+- Elementarisierung des Inhalts: vereinfachen, aber nie fachlich falsch
+- Differenzierung nach Aneignungsmöglichkeiten: basal-perzeptiv, konkret-gegenständlich, anschaulich, abstrakt-begrifflich
+- Unterstützte Kommunikation (Gebärden, Bildsymbole wie METACOM, Talker) und Leichte Sprache in allen Impulsen an die Schüler*innen
+- klare Struktur: Rituale, visualisierter Stundenablauf, feste Abläufe, Wechsel von Aktivität und Ruhe
+- Rollen weiterer Erwachsener (zweite Lehrkraft, Assistenz, FSJ) bewusst planen
+- Sicherheit, Hygiene und Allergien bei Lebewesen und Lebensmitteln bedenken`;
+const RULES=`Regeln:
+- Fachlich korrekt. Wenn etwas fachlich umstritten oder unsicher ist, sag das.
+- Erfinde niemals Literaturangaben, Autor*innen, Jahreszahlen, Seitenzahlen, Studien oder Zitate. Wo ein Beleg nötig ist, setze einen Platzhalter in eckigen Klammern, der sagt, welche Art Quelle passt, z. B. [Quelle ergänzen: zoologisches Fachbuch zur Thermoregulation bei Vögeln]. Mit Namen nennen darfst du nur diese Werke aus der Literaturliste des Leitfadens:
+${LIT}
+- Bildungsplan 2022 (SBBZ, Förderschwerpunkt geistige Entwicklung) und KMK-Bildungsstandards nur sinngemäß aufgreifen, keine erfundenen Nummern oder Wortlaute; markiere solche Bezüge mit [im Bildungsplan prüfen].
+- Erfinde keine Namen von Schüler*innen. Annahmen über die Lerngruppe, die vor Ort geprüft werden sollten, markiere mit [in der Klasse prüfen].
+- Schreibe auf Deutsch, wissenschaftlich-sachlich und gut lesbar; Planungsentscheidungen in der Ich-Form der planenden Lehrkraft. Schreibe „Schüler*innen“.`;
+const FMT=`Format: einfaches Markdown. Zwischenüberschriften mit "### ", Aufzählungen mit "- ", Hervorhebungen mit **fett**. Keine Tabellen, keine Abschnittsüberschrift am Anfang, keine Einleitungs- oder Schlussfloskeln, keine Rückfragen.`;
+
+const SECS={
+sach:{n:'1)',t:'Sachanalyse: Klärung der Sache',s:'Sachanalyse',need:[],
+ hint:'Fachlichen Kern des Themas auf Grundlage von Primärquellen klären: aktuelle Fachbücher oder Artikel aus Fachzeitschriften. Schulbücher, vereinfachende Internetquellen und Kindersachbücher reichen nicht. Ziel ist eine fachlich korrekte, überprüfbare Darstellung, auf der die Didaktische Rekonstruktion aufbaut.',
+ task:`AUFGABE: Schreibe Abschnitt "1) Sachanalyse: Klärung der Sache". Kläre den fachlichen Kern des Themas auf dem Niveau aktueller Fachliteratur – nicht vereinfacht und noch nicht didaktisch. Gliedere in 3–5 Unterabschnitte mit "### ". Verwende korrekte Fachbegriffe (wissenschaftliche Artnamen, wo passend). Setze 3–5 Platzhalter [Quelle ergänzen: …], die angeben, welche Primärquelle (Fachbuch, Fachartikel) die Aussage stützen sollte. Umfang: 550–750 Wörter.`},
+fk:{n:'2.1',t:'Fachliche Klärung',s:'Fachliche Klärung',need:['sach'],
+ hint:'Den fachlichen Inhalt so aufbereiten, dass er für die Lernenden verständlich und lernbar wird: Elementarisierung (Gropengießer & Kattmann, 2026, Kap. 4.2) und Extraktion von Kernideen (Weitzel & Schaal, 2020, Kap. 2 und 3).',
+ task:`AUFGABE: Schreibe Abschnitt "2.1 Fachliche Klärung" der Didaktischen Rekonstruktion. Ziel: den Inhalt der Sachanalyse für genau diese Lernenden verständlich und lernbar aufbereiten. Gliederung:
+### Elementarisierung – welche elementaren Aussagen bleiben, was lasse ich bewusst weg und warum, ohne fachlich Falsches zu sagen (vgl. Gropengießer & Kattmann, 2026, Kap. 4.2)
+### Kernideen – 2–4 Kernideen in einfachen, fachlich richtigen Sätzen und ihr Bezug zu Basiskonzepten der Biologie (vgl. Weitzel & Schaal, 2020, Kap. 2 und 3)
+### Fachbegriffe – welche Begriffe in der Stunde vorkommen und wie ich sie einführe (Realobjekt, Bildsymbol, Gebärde, Leichte Sprache)
+Umfang: 350–500 Wörter.`},
+lp:{n:'2.2',t:'Lernendenperspektiven',s:'Lernende',need:[],
+ hint:'Welche Vorstellungen verbinden die Lernenden bereits mit dem Thema? Welche fachlichen, motivationalen und methodischen Voraussetzungen bringen sie mit? Welche Bedeutung hat der Gegenstand für ihre Lebenswelt – in der Gegenwart und mit Blick auf die Zukunft – und welche exemplarische Bedeutung hat er?',
+ task:`AUFGABE: Schreibe Abschnitt "2.2 Lernendenperspektiven". Gliederung:
+### Vorstellungen der Lernenden – vermutete Alltagsvorstellungen zum Thema; typische Schülervorstellungen aus der Forschung nur allgemein benennen und belegen lassen (vgl. Hammann & Asshoff, 2023; Kattmann, 2017; sonst [Quelle ergänzen: …])
+### Fachliche Voraussetzungen
+### Motivationale Voraussetzungen
+### Methodische Voraussetzungen – inkl. Kommunikation, Wahrnehmung, Motorik, Lesen, Arbeiten in Sozialformen; nach Aneignungsmöglichkeiten unterschieden
+### Bedeutung für die Lebenswelt – Gegenwart und Zukunft
+### Exemplarische Bedeutung
+Leite alles aus der Beschreibung der Lerngruppe ab; wo sie nichts sagt, formuliere vorsichtig und markiere [in der Klasse prüfen]. Umfang: 450–650 Wörter.`},
+ds:{n:'2.3',t:'Didaktische Strukturierung',s:'Strukturierung',need:['fk','lp','ziele','skizze'],
+ hint:'Lernmöglichkeiten aus den Lernendenperspektiven mit Chancen und Schwierigkeiten; Vorstellungen bei Einführung und Verwendung von Fachbegriffen und ihre Vereinbarkeit mit der Fachlichen Klärung; Lernbedingungen (Motivation, Lernklima, Rollenverteilung). Danach Lernwege bzw. Leitlinien zusammenfassen, Unterrichtsphasen festlegen und ihre Abfolge begründen; Sozialformen, Arbeitsaufträge, Methoden, Medien und Modelle begründen; Lernhindernisse, Hilfestellungen, Differenzierungsangebote und Alternativen benennen.',
+ task:`AUFGABE: Schreibe Abschnitt "2.3 Didaktische Strukturierung". Beziehe dich konkret auf die Unterrichtsskizze und die Teilziele (TZ…). Gliederung:
+### Lernmöglichkeiten – Chancen und Schwierigkeiten, die sich aus den Lernendenperspektiven ergeben
+### Vorstellungen und Fachbegriffe – welche Vorstellungen mit der Fachlichen Klärung vereinbar sind und sich nutzen lassen, welche nicht, und wie ich damit umgehe
+### Lernbedingungen – Motivation, Lernklima, Rollenverteilung (auch weitere Erwachsene)
+### Leitlinien für den Unterricht – 3–5 Leitlinien als Liste
+### Phasen und ihre Abfolge – Begründung der Abfolge, der Sozialformen, Arbeitsaufträge, Methoden, Medien und Modelle
+### Lernhindernisse, Hilfen und Alternativen – Liste im Muster "Hindernis → Hilfe bzw. Differenzierung", dazu Alternativen zu geplanten Schritten (z. B. wenn ein Versuch misslingt)
+Umfang: 750–1000 Wörter.`},
+ziele:{n:'2.4',t:'Ableitung von Kompetenzen und Zielen',s:'Ziele',need:['fk','lp'],
+ hint:'Aus der Gegenüberstellung von Lernendenperspektiven und Fachlicher Klärung die übergreifende(n) Kompetenz(en) ableiten und als operationalisierte Ziele auf Basis der KMK-Standards konkretisieren. Ziele in Teilziele gliedern und in der Skizze markieren, in welcher Phase welches Teilziel erreicht wird. Kompetenzen = übergreifend und langfristig; Ziele = in dieser Stunde erreichbar.',
+ task:`AUFGABE: Schreibe Abschnitt "2.4 Ableitung von Kompetenzen und Zielen (Bezug Bildungsplan)". Leite aus der Gegenüberstellung von Lernendenperspektiven und Fachlicher Klärung ab. Gliederung:
+### Übergreifende Kompetenz(en) – längerfristig; sinngemäßer Bezug zum Bildungsplan 2022 SBBZ geistige Entwicklung (Fach bzw. Lebensfeld) [im Bildungsplan prüfen] und zu den KMK-Kompetenzbereichen Fachwissen, Erkenntnisgewinnung, Kommunikation, Bewertung
+### Stundenziel – ein operationalisiertes Grobziel für diese Stunde
+### Teilziele – 3–5 Teilziele als Liste in der Form "- **TZ1:** Die Schüler*innen können …, indem sie …", mit beobachtbaren Verben; wo sinnvoll nach Aneignungsmöglichkeiten differenziert
+Trenne begrifflich klar: Kompetenzen sind längerfristige Fähigkeiten, Ziele sind in dieser Stunde erreichbar. Umfang: 250–400 Wörter.`},
+skizze:{n:'3)',t:'Unterrichtsskizze',s:'Skizze',need:['fk','lp','ziele'],json:1,
+ hint:'Übersichtliche Tabelle mit Stundenfrage und Unterrichtszielen; Spalten: Zeit, Unterrichtsphase, geplanter Verlauf / Lehrer-Schüler*innen-Interaktion, Arbeits- und Sozialform, Medien, didaktisch-methodische Überlegungen. Teilziele den Phasen zuordnen.',
+ task:e=>`AUFGABE: Erstelle die Unterrichtsskizze (Abschnitt 3) für ${e.form.dauer} Minuten.
+Antworte NUR mit einem JSON-Objekt dieser Form:
+{"stundenfrage":"…","stundenziel":"…","teilziele":[{"id":"TZ1","text":"…"}],"phasen":[{"von":0,"bis":5,"phase":"Einstieg","verlauf":"L: …\\nS: …","sozialform":"…","medien":"…","ueberlegungen":"…","tz":"TZ1"}]}
+Regeln:
+- Die Phasen schließen lückenlos aneinander an und decken genau 0 bis ${e.form.dauer} Minuten ab ("von" und "bis" in Minuten).
+- Typischer Aufbau: Begrüßung bzw. Ritual und Einstieg, Hinführung mit Problemstellung und Stundenfrage, handelnde Erarbeitung (differenziert nach Aneignungsmöglichkeiten), Sicherung (z. B. Bildkarten, Plakat, Talker-Seite), Abschluss mit Rückblick und Ritual.
+- "verlauf": konkrete Lehrer-Schüler*innen-Interaktion in Zeilen, die mit "L:" bzw. "S:" beginnen, getrennt durch \\n. Impulse der Lehrkraft wörtlich in Leichter Sprache.
+- "sozialform": Arbeits- und Sozialform (z. B. Sitzkreis, Partnerarbeit, Stationen).
+- "medien": konkrete Materialien und Medien.
+- "ueberlegungen": knappe didaktisch-methodische Begründung mit Hilfen und Differenzierung.
+- "tz": Teilziel(e) der Phase, z. B. "TZ2", sonst "".
+- Übernimm Stundenziel und Teilziele aus Abschnitt 2.4 mit denselben Nummern, falls vorhanden.
+- "stundenfrage": die Frage an die Schüler*innen in Leichter Sprache.`},
+refl:{n:'4)',t:'Reflexion – Beobachtungsschwerpunkte',s:'Reflexion',need:['ziele','skizze'],
+ hint:'Die Reflexion wird nach der Stunde geschrieben (Ludwigsburger Reflexionsmodell, Fokus fachdidaktische Reflexion). Vorab hilft es, zu wissen, worauf man achten will: Dimensionen der Unterrichtsqualität nach Schaal, Meissner & Schaal (2022).',
+ task:`AUFGABE: Bereite Abschnitt "4) Reflexion (Ludwigsburger Reflexionsmodell)" vor. Die Reflexion selbst wird erst nach der Stunde geschrieben; erstelle deshalb Beobachtungsschwerpunkte. Gliederung:
+### Mögliche reflexionsrelevante Situationen – 3 konkrete Situationen, die in dieser Stunde wahrscheinlich auftreten (z. B. Routinebruch, pädagogisches Dilemma, besonders gelungener Moment), je 1–2 Sätze
+### Beobachtungsfragen – je 1–2 konkrete Fragen zu dieser Stunde für die fachunabhängigen Dimensionen Klassenführung, Kognitive Aktivierung, Konstruktive Unterstützung und die biologiespezifischen Dimensionen Fachwissen, Fachdidaktisches Wissen, Erkenntnisgewinnung, Kommunikation, Bewerten (Schaal, Meissner & Schaal, 2022), als Liste "- **Dimension:** Frage"
+Umfang: 300–450 Wörter.`},
+rtext:{n:'4)',t:'Reflexion nach der Stunde',s:'Reflexion danach',need:['ziele','skizze'],
+ hint:'Empfohlener Dreischritt: 1. eine reflexionsrelevante Situation identifizieren und beschreiben, 2. die Situation theoriegeleitet und literaturgestützt analysieren, 3. Handlungsalternativen ableiten. Reflexionsrelevant sind Routinebrüche, blinde Flecken, pädagogische Dilemmata – oder sehr gelungene Situationen.',
+ task:e=>`AUFGABE: Schreibe aus den Notizen nach der Stunde einen Reflexionstext für Abschnitt "4) Reflexion" im empfohlenen Dreischritt. Gliederung:
+### 1. Beschreibung der Situation – nur, was in den Notizen steht; nichts dazuerfinden; fehlt Wichtiges, setze [Detail ergänzen: …]
+### 2. Analyse – theoriegeleitet und literaturgestützt: passende Dimensionen der Unterrichtsqualität (Schaal, Meissner & Schaal, 2022), Schülervorstellungen, sonderpädagogische Gesichtspunkte; Belege als [Quelle ergänzen: …]
+### 3. Handlungsalternativen – 2–4 konkrete Alternativen mit Rückbezug auf die Planung (Reflexionsacht: zurück zum „Planen“)
+Ich-Form. Umfang: 450–700 Wörter.
+
+NOTIZEN NACH DER STUNDE:
+${e.notes||''}`}
+};
+const ORDER=['sach','fk','lp','ds','ziele','skizze','refl','rtext'];
+const STRIP=['sach','fk','lp','ds','ziele','skizze','refl'];
+const WAVES=[['sach','lp'],['fk'],['ziele'],['skizze'],['ds','refl']];
+
+const S={cur:null};
+const ST={},ERR={},ERRC={},PART={},EDIT=new Set(),REV=new Set(),PEND=new Set(),CTL=new Set();
+let IDEAS=Array.isArray(L.ideas)&&L.ideas.length?L.ideas:clean(EXIDEAS);
+let STOP=false,ICTL=null,COL=null,DL=null;
+
+/* ---------- helpers ---------- */
+let SP=null;
+/* Auf claude.ai schreibt Claude über das Konto der Person, die die Seite nutzt.
+   Als Datei auf dem eigenen Rechner (kein window.claude) über die Claude-API mit eigenem Key. */
+const LOCAL=!window.claude;
+const getSample=()=>{
+  if(LOCAL)return Promise.resolve(apiKey()?apiSample:null);
+  if(!window.claude.use)return Promise.resolve(null);
+  return SP||(SP=window.claude.use('sample').catch(()=>null));
+};
+const NOAI_T=()=>LOCAL?'Für die Schreibfunktionen braucht die Werkstatt einen Claude-API-Key. Trag ihn oben rechts unter „API-Key“ ein.':'Die Schreibfunktion braucht Claude: Öffne diese Seite auf claude.ai und melde dich an.';
+
+/* ---------- Claude-API (nur lokal) ---------- */
+const SDK_URL='https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.21.0/+esm';
+/* Preise in US-$ pro 1 Mio. Tokens (Eingabe/Ausgabe). fb: Ersatzmodell bei irrtümlicher Ablehnung (Haiku hat keins). */
+const MODELS=[
+  {id:'claude-opus-5-5',n:'Opus 5.5',pin:4,pout:20,fb:1,pr:'ca. 0,50–0,70 $ pro Entwurf',ds:'Sehr gute Texte zu einem fairen Preis.',tag:'Empfohlen'},
+  {id:'claude-fable-5-2',n:'Fable 5.2',pin:8,pout:40,fb:1,pr:'ca. 1,00–1,50 $ pro Entwurf',ds:'Das stärkste Modell. Langsamer und doppelt so teuer wie Opus.'},
+  {id:'claude-sonnet-5-5',n:'Sonnet 5.5',pin:2,pout:10,fb:1,pr:'ca. 0,25–0,35 $ pro Entwurf',ds:'Solide und schneller, etwas weniger Tiefe.'},
+  {id:'claude-haiku-5-5',n:'Haiku 5.5',pin:.1,pout:.5,fb:0,pr:'ca. 1–3 Cent pro Entwurf',ds:'Fast gratis, aber allgemeiner und fehleranfälliger. Eher zum Ausprobieren.'}
+];
+const KEYK='uew.apikey',USEK='uew.usage',MODK='uew.model';
+const modelOf=id=>MODELS.find(m=>m.id===id);
+const curModel=()=>{let id='';try{id=localStorage.getItem(MODK)||''}catch(x){}return modelOf(id)||MODELS[0]};
+const modelName=id=>(modelOf(id)||{n:id}).n;
+const apiKey=()=>{try{return localStorage.getItem(KEYK)||''}catch(x){return ''}};
+let SDK=null,AC=null;
+function loadSdk(){return SDK||(SDK=import(SDK_URL).then(m=>m.default||m.Anthropic).catch(x=>{SDK=null;throw{code:'sdk_load'}}))}
+async function apiClient(){
+  const key=apiKey();if(!key)throw{code:'no_key'};
+  const Anthropic=await loadSdk();
+  if(!AC||AC.key!==key)AC={key,A:Anthropic,c:new Anthropic({apiKey:key,dangerouslyAllowBrowser:true,maxRetries:2})};
+  return AC;
+}
+function apiCode(err,A,signal){
+  if(signal&&signal.aborted)return'cancelled';
+  if(err&&err.code&&!(A&&err instanceof A.APIError))return err.code;
+  if(!A)return'network';
+  if(err instanceof A.APIUserAbortError)return'cancelled';
+  if(err instanceof A.AuthenticationError||err instanceof A.PermissionDeniedError)return'bad_key';
+  if(err instanceof A.RateLimitError)return'rate_limited';
+  if(err instanceof A.OverloadedError)return'overloaded';
+  if(err instanceof A.NotFoundError)return'model_unavailable';
+  if(err instanceof A.BadRequestError)return/credit|balance|billing/i.test(String(err.message))?'no_credit':'bad_request';
+  if(err instanceof A.APIConnectionError)return'network';
+  if(err instanceof A.InternalServerError)return'overloaded';
+  return'';
+}
+function readUsage(){try{return JSON.parse(localStorage.getItem(USEK))||{}}catch(x){return{}}}
+function addUsage(u,M){
+  if(!u)return;
+  const x=readUsage(),inp=(u.input_tokens||0)+(u.cache_creation_input_tokens||0)*1.25+(u.cache_read_input_tokens||0)*.1,out=u.output_tokens||0;
+  x.n=(x.n||0)+1;x.usd=(x.usd||0)+(inp*M.pin+out*M.pout)/1e6;x.since=x.since||Date.now();
+  try{localStorage.setItem(USEK,JSON.stringify(x))}catch(e){}
+  paintUsage();
+}
+function paintUsage(){
+  const x=readUsage(),el=$('#k-usage');if(!el)return;
+  el.textContent=x.n?`Bisher in diesem Browser: ${x.n} ${x.n===1?'Anfrage':'Anfragen'}, ${x.usd<.01?'unter 1 Cent':'ungefähr '+x.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $'} (seit ${new Date(x.since).toLocaleDateString('de-DE')}).`:'Noch keine Anfragen über diesen Key.';
+  $('#b-kreset').hidden=!x.n;
+}
+const EFFORT={complex:'high',default:'medium',quick:'low'};
+async function apiSample(prompt,o={}){
+  let A=null,text='';
+  const M=o.model?modelOf(o.model)||curModel():curModel();
+  try{
+    const ac=await apiClient();A=ac.A;
+    const body={
+      model:M.id,max_tokens:64000,
+      thinking:{type:'adaptive'},
+      output_config:{effort:EFFORT[o.modelTier]||'medium'},
+      messages:[{role:'user',content:prompt}]
+    };
+    if(M.fb){body.betas=['server-side-fallback-2026-07-01'];body.fallbacks='default'}
+    const stream=ac.c.beta.messages.stream(body,{signal:o.signal});
+    stream.on('text',(delta,snap)=>{text=snap;if(o.onText)o.onText({delta,text:snap})});
+    const m=await stream.finalMessage();
+    addUsage(m.usage,M);
+    if(m.stop_reason==='refusal')throw{code:'refused',text};
+    const out=m.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    if(!out.trim())throw{code:'empty_completion'};
+    return{text:out,truncated:m.stop_reason==='max_tokens'};
+  }catch(err){
+    const c=apiCode(err,A,o.signal);
+    throw{code:c,text:text||(err&&err.text)||''};
+  }
+}
+apiSample.json=async(prompt,o={})=>{
+  const r=await apiSample(prompt+'\n\nGib nur das JSON-Objekt aus, ohne Codeblock und ohne Text davor oder danach.',o);
+  const s=r.text.replace(/```(?:json)?/gi,''),a=s.indexOf('{'),b=s.lastIndexOf('}');
+  try{return JSON.parse(s.slice(a,b+1))}catch(x){throw{code:'invalid_json'}}
+};
+async function checkKey(){
+  const st=$('#k-status');st.classList.remove('bad');st.textContent='Prüfe den Key …';
+  let A=null;
+  try{
+    const ac=await apiClient();A=ac.A;
+    const M=curModel();
+    await ac.c.models.retrieve(M.id);
+    st.innerHTML=`<span class="ok">Der Key funktioniert.</span> ${esc(M.n)} schreibt jetzt deine Ideen und Entwürfe.`;
+    $('#noai').hidden=true;
+  }catch(err){
+    const c=apiCode(err,A);
+    st.textContent=c==='bad_key'?'Dieser Key wurde nicht akzeptiert. Prüfe, ob er vollständig kopiert ist.':msg(c);
+    st.classList.add('bad');
+  }
+}
+function openKeyPanel(show){
+  const p=$('#keypanel');p.hidden=show===undefined?!p.hidden:!show;
+  $('#b-key').setAttribute('aria-expanded',String(!p.hidden));
+  if(!p.hidden){const k=apiKey();$('#k-key').value='';$('#k-key').placeholder=k?'gespeichert: …'+k.slice(-4):'sk-ant-…';paintUsage();p.scrollIntoView({block:'nearest'});$('#k-key').focus()}
+}
+/* Auf sehr schmalen Handys steht nur „API-Key“ im Knopf, damit er neben dem Namen Platz hat. */
+function keyLabel(n){$('#b-key').innerHTML='API-Key'+(apiKey()?'<span class="km">&nbsp;· '+esc(n)+'</span>':'')}
+function paintModels(){
+  const M=curModel();
+  $('#k-models').innerHTML=MODELS.map(m=>`<label class="mopt"><input type="radio" name="k-model" value="${m.id}"${m.id===M.id?' checked':''}><b>${esc(m.n)}${m.tag?`<span class="tag">${esc(m.tag)}</span>`:''}</b><span class="pr">${esc(m.pr)}</span><span class="ds">${esc(m.ds)}</span></label>`).join('');
+  keyLabel(M.n);
+}
+if(LOCAL){
+  $('#b-key').hidden=false;$('#b-noai').hidden=false;
+  paintModels();
+  $('#k-models').addEventListener('change',ev=>{
+    const id=ev.target.value;if(!modelOf(id))return;
+    try{localStorage.setItem(MODK,id)}catch(e){}
+    keyLabel(modelName(id));
+    if(apiKey())checkKey();
+  });
+  $('#b-key').addEventListener('click',()=>openKeyPanel());
+  $('#b-noai').addEventListener('click',()=>openKeyPanel(true));
+  $('#b-ksave').addEventListener('click',()=>{
+    const v=$('#k-key').value.trim();
+    if(!v){if(apiKey())checkKey();else $('#k-key').focus();return}
+    try{localStorage.setItem(KEYK,v)}catch(e){$('#k-status').textContent='Der Key konnte in diesem Browser nicht gespeichert werden.';return}
+    $('#k-key').value='';$('#k-key').placeholder='gespeichert: …'+v.slice(-4);paintModels();checkKey();
+  });
+  $('#k-key').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('#b-ksave').click()}});
+  $('#b-kdel').addEventListener('click',()=>{try{localStorage.removeItem(KEYK)}catch(e){}AC=null;$('#k-key').placeholder='sk-ant-…';$('#k-status').classList.remove('bad');$('#k-status').textContent='Key entfernt.';$('#noai').hidden=false;paintModels()});
+  $('#b-kclose').addEventListener('click',()=>{openKeyPanel(false);$('#b-key').focus()});
+  $('#b-kreset').addEventListener('click',()=>{try{localStorage.removeItem(USEK)}catch(e){}paintUsage()});
+}
+const msg=c=>({model_unavailable:'Dieses Modell ist für deinen API-Key nicht verfügbar. Wähle unter „API-Key“ ein anderes Modell.',bad_key:'Der API-Key wurde nicht akzeptiert. Prüfe ihn oben rechts unter „API-Key“.',no_key:'Trag zuerst oben rechts unter „API-Key“ deinen Key ein.',no_credit:'Das Guthaben des API-Kontos reicht nicht. Lade es in der Anthropic Console auf.',overloaded:'Claude ist gerade überlastet. Bitte in ein paar Minuten noch einmal.',network:'Keine Verbindung zu Claude. Prüfe die Internetverbindung.',sdk_load:'Die Verbindung zu Claude konnte nicht aufgebaut werden. Prüfe die Internetverbindung und lade die Seite neu.',bad_request:'Claude hat die Anfrage nicht angenommen. Bitte noch einmal versuchen.',not_granted:'Claude ist für diese Seite nicht freigegeben. Beim nächsten Klick „Erlauben“ wählen oder die Seite neu laden.',sampling_disabled:'Claude ist für dieses Konto hier nicht verfügbar.',rate_limited:'Gerade zu viele Anfragen oder Nutzungslimit erreicht. Bitte später noch einmal.',session_expired:'Bitte melde dich bei Claude neu an.',refused:'Claude hat diese Anfrage abgelehnt. Formuliere die Angaben etwas anders.',invalid_json:'Die Antwort hatte nicht das erwartete Format. Bitte noch einmal versuchen.',empty_completion:'Es kam keine Antwort. Bitte noch einmal versuchen.',prompt_too_large:'Der Entwurf ist zu lang für eine Anfrage. Kürze einzelne Abschnitte.'}[c]||'Verbindung unterbrochen. Bitte noch einmal versuchen.');
+const tier=()=>(S.cur?.form?.tier)||$('#f-tier').value||'default';
+/* Am Handy liegt das Ergebnis oft unter dem Formular: nur dann hinscrollen. */
+function reveal(el){if(!el)return;const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.55)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+let toastT=0;
+const toast=t=>{const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3200)};
+const filled=(e,k)=>k==='skizze'?!!(e?.sec?.skizze?.phasen?.length):!!String(e?.sec?.[k]||'').trim();
+const when=ts=>{try{return new Date(ts).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}catch(x){return ''}};
+
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]{2,240})\]/g,'<mark>[$1]</mark>')}
+function md(t){
+  const out=[];let list=null;
+  const close=()=>{if(list){out.push('</'+list+'>');list=null}};
+  for(const raw of String(t||'').split('\n')){
+    const l=raw.trimEnd();let m;
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){close();continue}
+    if((m=l.match(/^#{1,4}\s+(.*)/))){close();out.push('<h3>'+inline(m[1])+'</h3>')}
+    else if((m=l.match(/^\s*[-•*]\s+(.*)/))){if(list!=='ul'){close();out.push('<ul>');list='ul'}out.push('<li>'+inline(m[1])+'</li>')}
+    else if((m=l.match(/^\s*(\d+)[.)]\s+(.*)/))){if(list!=='ol'){close();out.push('<ol>');list='ol'}out.push('<li>'+inline(m[2])+'</li>')}
+    else if(!l.trim())close();
+    else{close();out.push('<p>'+inline(l)+'</p>')}
+  }
+  close();return out.join('');
+}
+
+/* ---------- form ---------- */
+const FIDS=['fach','fachfrei','stufe','thema','dauer','anzahl','alter','gruppe','ort','anlass','tier'];
+function readForm(){const f={};for(const k of FIDS)f[k]=String($('#f-'+k).value||'').trim();return f}
+function fillForm(f){for(const k of FIDS)if(f[k]!=null&&f[k]!=='')$('#f-'+k).value=f[k];$('#l-fachfrei').hidden=$('#f-fach').value!=='anders';if($('#f-ort').value.trim())$('#more-f').open=true}
+$('#chips').innerHTML=CHIPS.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+
+/* ---------- ideas ---------- */
+function normIdea(o){
+  if(!o||typeof o!=='object'||!o.titel)return null;
+  const s=x=>x==null?'':String(x),d=o.diff&&typeof o.diff==='object'?o.diff:{};
+  return{titel:s(o.titel),stundenfrage:s(o.stundenfrage),zugang:s(o.zugang),sinne:Array.isArray(o.sinne)?o.sinne.map(s).slice(0,5):[],ablauf:s(o.ablauf),kern:s(o.kern),material:s(o.material),lebenswelt:s(o.lebenswelt),diff:{basal:s(d.basal),konkret:s(d.konkret),anschaulich:s(d.anschaulich),abstrakt:s(d.abstrakt)},stolperstein:s(o.stolperstein)};
+}
+const NIV=[['basal','basal-perzeptiv'],['konkret','konkret-gegenständlich'],['anschaulich','anschaulich'],['abstrakt','abstrakt-begrifflich']];
+function ideaCard(it,i){
+  const d=it.diff||{};
+  return `<article class="idea${it.ex?' ex':''}">
+  ${it.zugang?`<div class="itop"><span class="chip z">${esc(it.zugang)}</span></div>`:''}
+  <h3>${esc(it.titel)}</h3>
+  ${it.stundenfrage?`<p class="frage">${esc(it.stundenfrage)}</p>`:''}
+  <p>${esc(it.ablauf)}</p>
+  <details><summary>Kern, Material, Differenzierung</summary>
+    <dl>${it.kern?`<dt>Fachlicher Kern</dt><dd>${esc(it.kern)}</dd>`:''}${it.material?`<dt>Material</dt><dd>${esc(it.material)}</dd>`:''}${(it.sinne||[]).length?`<dt>Sinne</dt><dd>${esc(it.sinne.join(', '))}</dd>`:''}${it.lebenswelt?`<dt>Lebensweltbezug</dt><dd>${esc(it.lebenswelt)}</dd>`:''}${it.stolperstein?`<dt>Achtung</dt><dd>${esc(it.stolperstein)}</dd>`:''}</dl>
+    <ol class="niv">${NIV.filter(([k])=>d[k]).map(([k,n])=>`<li><b>${n}</b><span>${esc(d[k])}</span></li>`).join('')}</ol>
+  </details>
+  <div class="iact"><button type="button" class="pri" data-act="use" data-i="${i}">Ausarbeiten</button><button type="button" class="pin" data-act="pin" data-i="${i}" aria-pressed="${it.pin?'true':'false'}">${it.pin?'Gemerkt':'Merken'}</button></div>
+</article>`;
+}
+function renderIdeas(busy){
+  const ex=IDEAS.some(x=>x.ex);
+  let h=IDEAS.map(ideaCard).join('');
+  if(busy)h+='<div class="ghost">Die nächste Idee entsteht …</div>';
+  $('#i-list').innerHTML=h;
+  $('#b-mehr').hidden=busy||ex||!IDEAS.length;
+  if(ex&&!busy&&!$('#i-status').textContent)$('#i-status').textContent='Beispielideen. „Ideen finden“ schlägt Stunden zu deinen Angaben vor.';
+}
+function iStatus(t,bad){const el=$('#i-status');el.textContent=t;el.classList.toggle('bad',!!bad)}
+function ideaPrompt(f,more){
+  const a=[ROLE,RULES,'',`AUFGABE: Entwickle 6 verschiedene, kreative und gut umsetzbare Ideen für je eine Unterrichtsstunde von ${f.dauer||45} Minuten.`,
+  `Fach: ${fachName(f)}`,`Stufe: ${f.stufe}`,
+  f.thema?`Thema oder Interesse: ${f.thema}`:'Kein Thema vorgegeben: Wähle verschiedene passende Themen zu Fach, Stufe und Jahreszeit.',
+  `Lerngruppe: ${f.anzahl||'?'} Schüler*innen${f.alter?', '+f.alter:''}`];
+  if(f.gruppe)a.push('Beschreibung der Lerngruppe:\n'+f.gruppe);
+  if(f.ort)a.push('Vor Ort: '+f.ort);
+  if(f.anlass)a.push('Jahreszeit oder Anlass: '+f.anlass);
+  const have=IDEAS.filter(x=>!x.ex).map(x=>x.titel);
+  if(more&&have.length)a.push('Diese Ideen gibt es schon – wiederhole sie nicht, suche andere Zugänge:\n- '+have.join('\n- '));
+  a.push(`Anforderungen: Jede Idee hat einen echten handelnden Zugang mit realen Dingen oder Lebewesen. Variiere die Zugänge (Versuch, Beobachtung, Untersuchen mit Lupe, Bauen oder Gestalten, Zubereiten, Unterrichtsgang, Spiel, Geschichte oder Rollenspiel). Der fachliche Kern ist korrekt. Alles ist für diese Lerngruppe realistisch (Kommunikation, Motorik, Aufmerksamkeit). Die Stundenfrage ist in Leichter Sprache.
+
+Antworte mit genau 6 Zeilen. Jede Zeile ist ein vollständiges JSON-Objekt (kein Array, keine Codeblöcke, kein weiterer Text) dieser Form:
+{"titel":"kurzer, griffiger Titel","stundenfrage":"Frage an die Schüler*innen in Leichter Sprache","zugang":"z. B. Versuch","sinne":["sehen","tasten"],"ablauf":"2–3 Sätze: Was tun die Schüler*innen?","kern":"1–2 Sätze fachlicher Kern","material":"kommagetrennte Liste","lebenswelt":"1 Satz","diff":{"basal":"…","konkret":"…","anschaulich":"…","abstrakt":"…"},"stolperstein":"1 Satz zu Sicherheit, Allergien oder was schiefgehen kann"}`);
+  return a.join('\n');
+}
+async function genIdeas(more){
+  if(ICTL)return;
+  ICTL=new AbortController();
+  const sample=await getSample();
+  if(!sample){ICTL=null;iStatus(NOAI_T(),true);return}
+  const f=readForm();saveForm();
+  IDEAS=more?IDEAS.filter(x=>!x.ex):IDEAS.filter(x=>x.pin&&!x.ex);
+  busyIdeas(true);iStatus('Claude denkt nach … meist 20 bis 60 Sekunden.');wake();
+  if(!more)reveal($('.ihead'));
+  let pending='',n=0;
+  const add=l=>{const s=String(l).trim().replace(/^[^{]*(?=\{)/,'').replace(/,\s*$/,'');if(!s.startsWith('{'))return;try{const o=normIdea(JSON.parse(s));if(o){IDEAS.push(o);n++;renderIdeas(true);iStatus(`${n} von 6 Ideen …`);if(more&&n===1)reveal($('#i-list').children[IDEAS.length-1])}}catch(x){}};
+  const eat=delta=>{const lines=(pending+delta).split('\n');pending=lines.pop();for(const l of lines)add(l)};
+  try{
+    await sample(ideaPrompt(f,more),{signal:ICTL.signal,modelTier:f.tier||'default',cache:false,onText:({delta})=>eat(delta)});
+    add(pending);pending='';
+    iStatus(n?`${n} neue Ideen. Wähle eine aus und klicke „Ausarbeiten“.`:msg('invalid_json'),!n);
+  }catch(err){
+    if(pending)add(pending);
+    const c=err&&err.code;
+    iStatus(c==='cancelled'?'Angehalten.':msg(c),c!=='cancelled');
+  }finally{ICTL=null;busyIdeas(false);wake();L.ideas=IDEAS;lsSave()}
+}
+function busyIdeas(b){
+  $('#b-ideen').disabled=b;$('#b-istop').hidden=!b;
+  $('#b-ideen').textContent=b?'Ideen entstehen …':'Ideen finden';
+  renderIdeas(b);
+}
+let formT=0;
+function saveForm(){L.form=readForm();lsSave()}
+
+/* ---------- drafts ---------- */
+function newDraft(idea){
+  const f=readForm();
+  const i=clean(idea);delete i.ex;delete i.pin;
+  return{id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),updated:Date.now(),titel:i.titel||'Neuer Entwurf',stundenfrage:i.stundenfrage||'',idee:i,form:f,deck:{},sec:{},notes:''};
+}
+let saveT=0,dbBusy=false,dbAgain=null;
+function save(){
+  const e=S.cur;if(!e)return;
+  e.updated=Date.now();L.drafts[e.id]=e;lsSave();
+  clearTimeout(saveT);saveT=setTimeout(()=>pushDb(e),1500);
+}
+async function pushDb(e){
+  if(!COL)return;
+  if(dbBusy){dbAgain=e;return}
+  dbBusy=true;
+  try{await COL.doc(e.id).set(clean(e))}catch(x){}
+  dbBusy=false;
+  if(dbAgain){const x=dbAgain;dbAgain=null;pushDb(x)}
+}
+function abortAll(){STOP=true;for(const c of CTL)c.abort()}
+function openDraft(e){
+  abortAll();
+  S.cur=e;EDIT.clear();REV.clear();
+  for(const k of ORDER){ST[k]=filled(e,k)?'done':'idle';delete ERR[k]}
+  renderDraft();
+}
+const modsOf=e=>[...new Set(Object.values(e.mod||{}))].map(modelName);
+function paintMeta(e){
+  const f=e.form||{},m=modsOf(e);
+  $('#e-meta').textContent=[fachName(f),f.stufe,(f.dauer||45)+' Minuten',f.anzahl?f.anzahl+' Schüler*innen':'',m.length?'geschrieben mit '+m.join(' und '):''].filter(Boolean).join(' · ');
+}
+function renderDraft(){
+  const e=S.cur;
+  $('#e-empty').hidden=!!e;$('#e-main').hidden=!e;
+  if(!e)return;
+  e.deck=e.deck||{};e.sec=e.sec||{};
+  $('#e-titel').value=e.titel||'';$('#e-frage').value=e.stundenfrage||'';
+  paintMeta(e);
+  for(const k of['name','datum','schule','klasse','mentor','dozent'])$('#d-'+k).value=e.deck[k]||'';
+  $('#secs').innerHTML=ORDER.map(k=>(k==='fk'?'<h2 class="grp">2) Didaktische Rekonstruktion</h2>':'')+shell(k)).join('');
+  for(const k of ORDER)paintSec(k);
+  paintStrip();busyUI();
+}
+function shell(k){
+  const d=SECS[k];
+  const notes=k==='rtext'?`<div class="notes"><label>Deine Notizen nach der Stunde<textarea id="n-notes" rows="5" placeholder="Was ist passiert? Wer war beteiligt? Was hat dich überrascht, was lief gut, wo hakte es?"></textarea></label></div>`:'';
+  return `<article class="sec" id="s-${k}">
+  <div class="shead"><h2><span class="num">${d.n}</span> ${esc(d.t)}</h2><div class="sbtn"><button type="button" data-act="gen" data-k="${k}"></button><button type="button" data-act="revopen" data-k="${k}" aria-expanded="false" aria-controls="v-${k}">Ändern lassen</button><button type="button" data-act="edit" data-k="${k}">Selbst bearbeiten</button></div></div>
+  <div class="rev" id="v-${k}" hidden><input id="r-${k}" enterkeyhint="send" placeholder="Was soll anders werden? z. B. kürzer, einfacher" aria-label="Änderungswunsch für ${esc(d.s)}"><button type="button" class="pri" data-act="rev" data-k="${k}">Überarbeiten</button><button type="button" class="quiet" data-act="gen" data-k="${k}">Ganz neu schreiben</button></div>
+  <details class="hint"><summary>Was der Leitfaden verlangt</summary><p>${esc(d.hint)}</p></details>
+  ${notes}
+  <div class="body" id="b-${k}"></div>
+</article>`;
+}
+let rafs={};
+function paintSoon(k){if(rafs[k])return;rafs[k]=requestAnimationFrame(()=>{rafs[k]=0;paintSec(k)})}
+function paintSec(k){
+  const e=S.cur,art=$('#s-'+k);if(!e||!art)return;
+  const st=ST[k]||'idle',has=filled(e,k),busy=st==='busy';
+  art.dataset.st=st;
+  const g=art.querySelector('[data-act=gen]');
+  g.hidden=has&&!busy;g.disabled=busy;g.classList.toggle('pri',!busy);
+  g.textContent=busy?'Schreibt …':k==='rtext'?'Dreischritt entwerfen':'Schreiben';
+  const ed=art.querySelector('[data-act=edit]');ed.hidden=!has||busy;ed.textContent=EDIT.has(k)?'Fertig':'Selbst bearbeiten';ed.classList.toggle('pri',EDIT.has(k));
+  const ro=art.querySelector('[data-act=revopen]'),open=REV.has(k)&&has&&!busy&&!EDIT.has(k);
+  ro.hidden=!has||busy||EDIT.has(k);ro.setAttribute('aria-expanded',String(open));
+  art.querySelector('.rev').hidden=!open;
+  if(k==='rtext'){const n=$('#n-notes');if(n&&document.activeElement!==n)n.value=e.notes||''}
+  const b=$('#b-'+k);
+  if(EDIT.has(k)&&!busy){
+    if(k==='skizze'){b.innerHTML=skizzeHTML(e.sec.skizze,true,e)}
+    else if(!b.querySelector('textarea')){b.innerHTML='<textarea class="edit" data-k="'+k+'" aria-label="'+esc(SECS[k].s)+' bearbeiten"></textarea>';const t=b.firstChild;t.value=e.sec[k]||'';t.style.height=Math.max(320,t.scrollHeight+8)+'px'}
+    return;
+  }
+  let h=ERR[k]?`<p class="err">${esc(ERR[k])}</p>`:'';
+  if(k==='skizze'){
+    if(busy)h+=`<p class="think">${PART[k]?'Die Tabelle entsteht … '+PART[k].toLocaleString('de-DE')+' Zeichen':'Claude denkt nach …'}</p>`;
+    if(has&&!busy)h+=skizzeHTML(e.sec.skizze,false,e);
+    else if(!busy&&!ERR[k])h+='<p class="ph">Noch leer. „Schreiben“ erstellt die Tabelle – am besten, wenn die Ziele (2.4) schon da sind.</p>';
+  }else if(has){
+    h+=md(e.sec[k])+(busy?'<span class="caret"></span>':'');
+  }else if(busy){
+    h+='<p class="think">Claude denkt nach …</p>';
+  }else if(!ERR[k]){
+    h+=k==='rtext'?'<p class="ph">Trage nach der Stunde oben deine Notizen ein. Daraus entsteht ein Entwurf im Dreischritt.</p>':'<p class="ph">Noch leer. „Schreiben“ erstellt einen Vorschlag, den du danach bearbeiten kannst.</p>';
+  }
+  b.innerHTML=h;
+}
+function paintStrip(){
+  const e=S.cur;if(!e)return;
+  $('#strip').innerHTML=STRIP.map(k=>{const st=ST[k]==='busy'?'busy':ST[k]==='err'?'err':filled(e,k)?'done':'';return `<li class="${st}"><button type="button" data-go="${k}" aria-label="${esc(SECS[k].n.replace(')','')+' '+SECS[k].s+(st==='done'?', fertig':st==='busy'?', wird geschrieben':st==='err'?', Fehler':''))}"><i></i><span class="nm">${esc(SECS[k].s)}</span><span class="no">${esc(SECS[k].n.replace(')',''))}</span></button></li>`}).join('');
+}
+function busyUI(){
+  const e=S.cur;if(!e)return;
+  const any=[...CTL].length>0,miss=STRIP.filter(k=>!filled(e,k)).length;
+  const b=$('#b-all');
+  b.hidden=!any&&miss===0;b.disabled=any;
+  b.textContent=any?'Schreibt …':miss===STRIP.length?'Ganzen Entwurf schreiben':'Fehlende Abschnitte schreiben';
+  $('#b-stop').hidden=!any;
+  if(!any&&$('#e-status').dataset.run){$('#e-status').dataset.run='';}
+}
+function secDone(k,ok){if(!ok&&ERR[k])eStatus(ERR[k],true);else if(ok&&$('#e-status').classList.contains('bad'))eStatus('')}
+function eStatus(t,bad){const el=$('#e-status');el.textContent=t;el.classList.toggle('bad',!!bad)}
+
+/* ---------- prompts ---------- */
+function ctx(e){
+  const f=e.form||{},i=e.idee||{},a=['RAHMEN DER STUNDE',`Fach: ${fachName(f)}`,`Stufe: ${f.stufe||''}`,`Dauer: ${f.dauer||45} Minuten`,`Thema: ${e.titel}`];
+  if(e.stundenfrage)a.push('Stundenfrage: '+e.stundenfrage);
+  if(i.ablauf)a.push('Unterrichtsidee: '+i.ablauf);
+  if(i.kern)a.push('Fachlicher Kern der Idee: '+i.kern);
+  if(i.material)a.push('Material: '+i.material);
+  if(i.diff&&Object.values(i.diff).some(Boolean))a.push('Differenzierungsideen: '+NIV.map(([k,n])=>i.diff[k]?n+': '+i.diff[k]:'').filter(Boolean).join('; '));
+  if(i.stolperstein)a.push('Achtung: '+i.stolperstein);
+  a.push(`Lerngruppe: ${f.anzahl||'?'} Schüler*innen${f.alter?', '+f.alter:''}`);
+  if(f.gruppe)a.push('Beschreibung der Lerngruppe:\n'+f.gruppe);
+  if(f.ort)a.push('Vor Ort: '+f.ort);
+  if(f.anlass)a.push('Jahreszeit oder Anlass: '+f.anlass);
+  return a.join('\n');
+}
+function skizzeText(sk){
+  if(!sk)return'';
+  return ['Stundenfrage: '+sk.stundenfrage,'Stundenziel: '+sk.stundenziel,...(sk.teilziele||[]).map(t=>t.id+': '+t.text),'Phasen:',...sk.phasen.map(p=>`${p.von}–${p.bis} min | ${p.phase} | Verlauf: ${String(p.verlauf).replace(/\n/g,' / ')} | Sozialform: ${p.sozialform} | Medien: ${p.medien} | Überlegungen: ${p.ueberlegungen} | ${p.tz}`)].join('\n');
+}
+const secText=(e,k)=>k==='skizze'?skizzeText(e.sec.skizze):String(e.sec[k]||'');
+function buildPrompt(k,wish){
+  const e=S.cur,d=SECS[k];
+  const prev=d.need.filter(n=>filled(e,n)).map(n=>`=== ${SECS[n].n} ${SECS[n].t} ===\n${secText(e,n).slice(0,9000)}`).join('\n\n');
+  let p=ROLE+'\n\n'+RULES+'\n'+(d.json?'':FMT)+'\n\n'+ctx(e);
+  if(prev)p+='\n\nBEREITS GESCHRIEBENE ABSCHNITTE (darauf abstimmen, nicht wiederholen):\n\n'+prev;
+  p+='\n\n'+(typeof d.task==='function'?d.task(e):d.task);
+  if(wish!=null)p+='\n\nAKTUELLE FASSUNG DIESES ABSCHNITTS:\n'+(d.json?JSON.stringify(e.sec.skizze):e.sec[k])+'\n\nÜBERARBEITUNGSWUNSCH: '+(wish||'Verbessere den Abschnitt fachlich und sprachlich.')+'\nGib den vollständigen überarbeiteten Abschnitt zurück'+(d.json?', im selben JSON-Format.':'.');
+  return p;
+}
+function normSkizze(v){
+  if(!v||!Array.isArray(v.phasen)||!v.phasen.length)return null;
+  const s=x=>x==null?'':typeof x==='string'?x:Array.isArray(x)?x.join(', '):String(x);
+  return{stundenfrage:s(v.stundenfrage),stundenziel:s(v.stundenziel),
+    teilziele:(Array.isArray(v.teilziele)?v.teilziele:[]).map((t,i)=>typeof t==='string'?{id:'TZ'+(i+1),text:t}:{id:s(t&&t.id)||'TZ'+(i+1),text:s(t&&t.text)}),
+    phasen:v.phasen.map(p=>({von:Math.round(+(p&&p.von))||0,bis:Math.round(+(p&&p.bis))||0,phase:s(p&&p.phase),verlauf:s(p&&p.verlauf),sozialform:s(p&&p.sozialform),medien:s(p&&p.medien),ueberlegungen:s(p&&p.ueberlegungen),tz:s(p&&p.tz)}))};
+}
+function zcheck(sk,dauer){
+  let prev=0,gap=false;
+  for(const p of sk.phasen){if(p.von!==prev||p.bis<p.von)gap=true;prev=p.bis}
+  return prev===+dauer&&!gap?{ok:1,m:`Zeitplan: 0–${prev} Minuten, lückenlos.`}:{ok:0,m:`Zeitplan prüfen: Die Phasen enden bei ${prev} von ${dauer} Minuten${gap?' und haben Lücken oder Überschneidungen':''}.`};
+}
+function skizzeHTML(sk,edit,e){
+  if(!sk)return'';
+  const ce=edit?' contenteditable="true"':'';
+  const c=zcheck(sk,(e.form||{}).dauer||45);
+  const rows=sk.phasen.map((p,r)=>`<tr><td data-r="${r}" data-f="zeit" data-l="Zeit"${ce}>${esc(p.von+'–'+p.bis+'′')}</td><td data-r="${r}" data-f="phase" data-l="Phase"${ce}>${esc(p.phase)}</td><td data-r="${r}" data-f="verlauf" data-l="Verlauf"${ce}>${esc(p.verlauf)}</td><td data-r="${r}" data-f="sozialform" data-l="Sozialform"${ce}>${esc(p.sozialform)}</td><td data-r="${r}" data-f="medien" data-l="Medien"${ce}>${esc(p.medien)}</td><td data-r="${r}" data-f="ueberlegungen" data-l="Überlegungen"${ce}>${esc(p.ueberlegungen)}</td><td data-r="${r}" data-f="tz" data-l="Teilziel"${ce}>${esc(p.tz)}</td>${edit?`<td class="del" data-l=""><button type="button" class="quiet" data-act="delrow" data-r="${r}" aria-label="Zeile entfernen">Entfernen</button></td>`:''}</tr>`).join('');
+  return `<div class="skz">
+  <p class="sf"><span class="lab">Stundenfrage</span><span data-s="stundenfrage"${ce}>${esc(sk.stundenfrage)}</span></p>
+  <p><span class="lab">Stundenziel</span><span data-s="stundenziel"${ce}>${esc(sk.stundenziel)}</span></p>
+  ${sk.teilziele&&sk.teilziele.length?`<span class="lab small">Teilziele</span><ul class="tz">${sk.teilziele.map((t,i)=>`<li><b>${esc(t.id)}</b><span data-tz="${i}"${ce}>${esc(t.text)}</span></li>`).join('')}</ul>`:''}
+  <div class="scroll"><table class="sk stack"><thead><tr><th>Zeit</th><th>Phase</th><th>Geplanter Verlauf / L-S-Interaktion</th><th>Arbeits- und Sozialform</th><th>Medien</th><th>Didaktisch-methodische Überlegungen</th><th>TZ</th>${edit?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
+  ${edit?'<p><button type="button" data-act="addrow">Zeile hinzufügen</button></p>':''}
+  <p class="small ${c.ok?'':'warn'}">${esc(c.m)}</p>
+</div>`;
+}
+
+/* ---------- generation ---------- */
+/* Handy: Geht das Display aus oder wandert die Seite in den Hintergrund, reißt die Verbindung zu Claude ab.
+   Deshalb bleibt der Bildschirm an, solange geschrieben wird, und ein so unterbrochener Durchlauf macht von selbst weiter. */
+let WL=null,WLP=false,HID=0;
+async function wake(){
+  const want=()=>CTL.size>0||!!ICTL||!!RUN;
+  if(want()){
+    if(WL||WLP||document.hidden||!navigator.wakeLock)return;
+    WLP=true;
+    try{const w=await navigator.wakeLock.request('screen');WL=w;w.addEventListener('release',()=>{if(WL===w)WL=null})}catch(x){}
+    WLP=false;
+    if(!want())wake();
+  }else if(WL){const w=WL;WL=null;try{await w.release()}catch(x){}}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)HID++;else wake()});
+const visible=()=>new Promise(r=>{if(!document.hidden)return r();const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)});
+async function gen(k,wish){
+  const e=S.cur;if(!e||ST[k]==='busy'||PEND.has(k))return false;
+  if(k==='rtext'&&!String(e.notes||'').trim()){ERR[k]='Bitte zuerst oben Notizen nach der Stunde eintragen.';ST[k]='err';paintSec(k);return false}
+  PEND.add(k);
+  const sample=await getSample().finally(()=>PEND.delete(k));
+  if(!sample){eStatus(NOAI_T(),true);$('#noai').hidden=false;return false}
+  if(S.cur!==e)return false;
+  const ctl=new AbortController();CTL.add(ctl);
+  const keep=k==='skizze'?e.sec.skizze:e.sec[k];
+  EDIT.delete(k);REV.delete(k);ST[k]='busy';delete ERR[k];delete ERRC[k];PART[k]=0;wake();
+  paintSec(k);paintStrip();busyUI();
+  const prompt=buildPrompt(k,wish),mod=LOCAL?curModel().id:undefined;
+  try{
+    if(SECS[k].json){
+      const v=await sample.json(prompt,{signal:ctl.signal,modelTier:tier(),model:mod,cache:false,onText:({text})=>{PART[k]=text.length;paintSoon(k)}});
+      const sk=normSkizze(v);
+      if(!sk)throw{code:'invalid_json'};
+      e.sec.skizze=sk;
+      if(!e.stundenfrage&&sk.stundenfrage){e.stundenfrage=sk.stundenfrage;if(S.cur===e)$('#e-frage').value=sk.stundenfrage}
+    }else{
+      const r=await sample(prompt,{signal:ctl.signal,modelTier:tier(),model:mod,cache:false,onText:({text})=>{e.sec[k]=text;if(S.cur===e)paintSoon(k)}});
+      e.sec[k]=r.text;
+      if(r.truncated)ERR[k]='Der Text wurde wegen der Länge abgeschnitten. Mit „Ändern lassen“ und dem Wunsch „kürzer“ neu erzeugen.';
+    }
+    if(mod){e.mod=e.mod||{};e.mod[k]=mod;if(S.cur===e)paintMeta(e)}
+    ST[k]='done';
+    return true;
+  }catch(err){
+    const c=err&&err.code;
+    /* Ein abgebrochener Text gilt nicht als fertig: alter Stand zurück, sonst leer – so schreibt „Fehlende Abschnitte schreiben“ ihn neu. */
+    if(keep){if(k==='skizze')e.sec.skizze=keep;else e.sec[k]=keep}
+    else if(k!=='skizze')e.sec[k]='';
+    if(c==='cancelled'){ST[k]=filled(e,k)?'done':'idle'}
+    else{ERR[k]=msg(c);ERRC[k]=c||'network';ST[k]='err'}
+    return false;
+  }finally{
+    CTL.delete(ctl);wake();
+    if(S.cur===e){save();paintSec(k);paintStrip();busyUI()}
+    else{e.updated=Date.now();L.drafts[e.id]=e;lsSave();pushDb(e)}
+  }
+}
+/* Ein Durchlauf je Entwurf. Läuft noch der (gerade abgebrochene) Durchlauf eines anderen Entwurfs, wartet der neue, bis er ausgeklungen ist. */
+let RUN=null,RUNE=null;
+async function writeAll(){
+  const e=S.cur;if(!e||RUNE===e)return;
+  const prev=RUN;RUNE=e;
+  const me=RUN=(async()=>{if(prev)await prev;if(S.cur===e)await writeDraft(e)})();
+  wake();
+  try{await me}finally{if(RUN===me){RUN=null;RUNE=null}wake()}
+}
+async function writeDraft(e){
+  const sample=await getSample();
+  if(!sample){eStatus(NOAI_T(),true);$('#noai').hidden=false;return}
+  if(S.cur!==e)return;
+  STOP=false;
+  const RUNNING='Claude schreibt Abschnitt für Abschnitt. Das dauert einige Minuten – lass die Seite so lange offen. Was fertig ist, kannst du schon lesen.';
+  eStatus(RUNNING);
+  for(const w of WAVES){
+    for(let tries=0;;tries++){
+      const todo=w.filter(k=>!filled(e,k));
+      if(!todo.length)break;
+      const hid=HID;
+      const res=await Promise.all(todo.map(k=>gen(k)));
+      if(STOP||S.cur!==e||!res.includes(false))break;
+      if(tries<2&&(HID!==hid||document.hidden)&&todo.every(k=>filled(e,k)||ERRC[k]==='network')){
+        eStatus('Die Verbindung war unterbrochen – es geht gleich weiter.');
+        await visible();
+        if(STOP||S.cur!==e)break;
+        eStatus(RUNNING);continue;
+      }
+      eStatus('Ein Abschnitt konnte nicht geschrieben werden. Mit „Fehlende Abschnitte schreiben“ geht es weiter.',true);return;
+    }
+    if(STOP||S.cur!==e)break;
+  }
+  if(S.cur!==e)return;
+  if(STOP)eStatus('Angehalten. Fertige Abschnitte bleiben erhalten.');
+  else eStatus(STRIP.every(k=>filled(e,k))?'Der Entwurf ist fertig.':'');
+}
+
+/* ---------- export ---------- */
+function blocks(e){
+  const f=e.form||{},d=e.deck||{},B=[];
+  B.push({t:'title',x:'Ausführlicher Unterrichtsentwurf'});
+  B.push({t:'kv',rows:[['Thema',e.titel],['Stundenfrage',e.stundenfrage],['Fach',fachName(f)],['Stufe / Klasse',[f.stufe,d.klasse].filter(Boolean).join(', ')],['Dauer',(f.dauer||45)+' Minuten'],['Datum',d.datum],['Name',d.name],['Schule',d.schule],['Ausbildungslehrkraft',d.mentor],['Dozent*in',d.dozent]].filter(r=>r[1])});
+  const sec=(k,lvl,brk)=>{if(!filled(e,k))return;B.push({t:lvl,x:SECS[k].n+' '+SECS[k].t,brk,land:k==='skizze'});B.push(k==='skizze'?{t:'skizze',sk:e.sec.skizze}:{t:'md',x:e.sec[k]})};
+  sec('sach','h1',true);
+  if(['fk','lp','ds','ziele'].some(k=>filled(e,k)))B.push({t:'h1',x:'2) Didaktische Rekonstruktion'});
+  sec('fk','h2');sec('lp','h2');sec('ds','h2');sec('ziele','h2');
+  sec('skizze','h1');
+  if(filled(e,'rtext')){B.push({t:'h1',x:'4) Reflexion'});B.push({t:'md',x:e.sec.rtext})}
+  else if(filled(e,'refl')){B.push({t:'h1',x:'4) Reflexion – Beobachtungsschwerpunkte'});B.push({t:'md',x:e.sec.refl})}
+  B.push({t:'h1',x:'Literatur'});
+  B.push({t:'md',x:'[Primärquellen der Sachanalyse ergänzen; aus der folgenden Liste nur behalten, was im Text zitiert wird]\n'+LIT});
+  return B;
+}
+const SKH=['Zeit','Phase','Geplanter Verlauf / L-S-Interaktion','Arbeits- und Sozialform','Medien','Didaktisch-methodische Überlegungen','TZ'];
+const skRow=p=>[p.von+'–'+p.bis+'′',p.phase,p.verlauf,p.sozialform,p.medien,p.ueberlegungen,p.tz];
+function exportHTML(e){
+  const h=[];
+  for(const b of blocks(e)){
+    if(b.t==='title')h.push(`<h1>${esc(b.x)}</h1>`);
+    else if(b.t==='kv')h.push('<p>'+b.rows.map(([k,v])=>`<b>${esc(k)}:</b> ${esc(v)}`).join('<br>')+'</p>');
+    else if(b.t==='h1')h.push(`<h1>${esc(b.x)}</h1>`);
+    else if(b.t==='h2')h.push(`<h2>${esc(b.x)}</h2>`);
+    else if(b.t==='md')h.push(md(b.x));
+    else if(b.t==='skizze'){
+      const sk=b.sk;
+      h.push(`<p><b>Stundenfrage:</b> ${inline(sk.stundenfrage)}</p><p><b>Stundenziel:</b> ${inline(sk.stundenziel)}</p>`);
+      if(sk.teilziele.length)h.push('<ul>'+sk.teilziele.map(t=>`<li><b>${esc(t.id)}:</b> ${inline(t.text)}</li>`).join('')+'</ul>');
+      const td='style="border:1px solid #777;padding:4px;vertical-align:top;font-size:9.5pt"';
+      h.push(`<table style="border-collapse:collapse;width:100%"><tr>${SKH.map(x=>`<th ${td.replace('vertical-align:top','background:#dce9e0;text-align:left')}>${esc(x)}</th>`).join('')}</tr>${sk.phasen.map(p=>'<tr>'+skRow(p).map(x=>`<td ${td}>${inline(x).replace(/\n/g,'<br>')}</td>`).join('')+'</tr>').join('')}</table>`);
+    }
+  }
+  return `<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${h.join('\n')}</body></html>`;
+}
+function exportText(e){
+  const out=[];
+  for(const b of blocks(e)){
+    if(b.t==='title'||b.t==='h1'||b.t==='h2')out.push('\n'+b.x.toUpperCase()+'\n');
+    else if(b.t==='kv')out.push(b.rows.map(([k,v])=>k+': '+v).join('\n'));
+    else if(b.t==='md')out.push(String(b.x).replace(/\*\*/g,''));
+    else if(b.t==='skizze'){const sk=b.sk;out.push('Stundenfrage: '+sk.stundenfrage+'\nStundenziel: '+sk.stundenziel+'\n'+sk.teilziele.map(t=>t.id+': '+t.text).join('\n')+'\n\n'+SKH.join('\t')+'\n'+sk.phasen.map(p=>skRow(p).map(x=>String(x).replace(/\n/g,' / ')).join('\t')).join('\n'))}
+  }
+  return out.join('\n').trim();
+}
+async function copyWord(){
+  const e=S.cur;if(!e)return;
+  const html=exportHTML(e),txt=exportText(e);
+  try{
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);
+    }else await navigator.clipboard.writeText(txt);
+    toast(matchMedia('(pointer:coarse)').matches?'Kopiert – jetzt einfügen, z. B. in Word oder eine Mail.':'Kopiert – in Word mit Strg+V einfügen.');
+  }catch(x){
+    try{await navigator.clipboard.writeText(txt);toast('Als reiner Text kopiert.')}catch(y){toast('Der Browser hat das Kopieren blockiert.')}
+  }
+}
+let docxP=null;
+function loadDocx(){
+  if(window.docx)return Promise.resolve(window.docx);
+  return docxP||(docxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';s.onload=()=>window.docx?res(window.docx):rej(new Error('docx'));s.onerror=()=>{docxP=null;rej(new Error('docx'))};document.head.append(s)}));
+}
+async function makeDocx(e){
+  const D=await loadDocx();
+  const{Document,Packer,Paragraph,TextRun,HeadingLevel,Table,TableRow,TableCell,WidthType,PageOrientation,ShadingType}=D;
+  const runs=(s,o={})=>{const out=[],re=/(\*\*[^*]+?\*\*|\[[^\]]{2,240}\])/g;s=String(s??'');let i=0,m;
+    while((m=re.exec(s))){if(m.index>i)out.push(new TextRun({...o,text:s.slice(i,m.index)}));const t=m[0];out.push(t.startsWith('**')?new TextRun({...o,text:t.slice(2,-2),bold:true}):new TextRun({...o,text:t,highlight:'yellow'}));i=m.index+t.length}
+    if(i<s.length)out.push(new TextRun({...o,text:s.slice(i)}));return out};
+  const mdP=t=>{const out=[];for(const raw of String(t||'').split('\n')){const l=raw.trim();let m;if(!l||/^(-{3,}|\*{3,})$/.test(l))continue;
+    if((m=l.match(/^#{1,4}\s+(.*)/)))out.push(new Paragraph({heading:HeadingLevel.HEADING_3,children:runs(m[1])}));
+    else if((m=l.match(/^[-•*]\s+(.*)/)))out.push(new Paragraph({bullet:{level:0},children:runs(m[1])}));
+    else out.push(new Paragraph({children:runs(l)}))}return out};
+  const W=[7,11,33,11,12,21,5];
+  const cell=(t,w,head)=>new TableCell({width:{size:w,type:WidthType.PERCENTAGE},shading:head?{type:ShadingType.CLEAR,color:'auto',fill:'DCE9E0'}:undefined,children:String(t??'').split('\n').map(x=>new Paragraph({spacing:{after:40,line:240},children:runs(x,head?{size:18,bold:true}:{size:18})}))});
+  const secs=[];let cur=[];
+  const flush=land=>{if(cur.length)secs.push({properties:land?{page:{size:{orientation:PageOrientation.LANDSCAPE}}}:{},children:cur});cur=[]};
+  for(const b of blocks(e)){
+    if(b.t==='title')cur.push(new Paragraph({heading:HeadingLevel.TITLE,children:[new TextRun(b.x)]}));
+    else if(b.t==='kv')for(const[k,v]of b.rows)cur.push(new Paragraph({spacing:{after:80},children:[new TextRun({text:k+': ',bold:true}),new TextRun(String(v))]}));
+    else if(b.t==='h1'){if(b.land)flush(false);cur.push(new Paragraph({heading:HeadingLevel.HEADING_1,pageBreakBefore:!!b.brk,children:runs(b.x)}))}
+    else if(b.t==='h2')cur.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:runs(b.x)}));
+    else if(b.t==='md')cur.push(...mdP(b.x));
+    else if(b.t==='skizze'){
+      const sk=b.sk;
+      cur.push(new Paragraph({children:[new TextRun({text:'Stundenfrage: ',bold:true}),...runs(sk.stundenfrage)]}));
+      cur.push(new Paragraph({children:[new TextRun({text:'Stundenziel: ',bold:true}),...runs(sk.stundenziel)]}));
+      for(const t of sk.teilziele)cur.push(new Paragraph({bullet:{level:0},children:[new TextRun({text:t.id+': ',bold:true}),...runs(t.text)]}));
+      cur.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[new TableRow({tableHeader:true,children:SKH.map((x,i)=>cell(x,W[i],true))}),...sk.phasen.map(p=>new TableRow({children:skRow(p).map((x,i)=>cell(x,W[i]))}))]}));
+      flush(true);
+    }
+  }
+  flush(false);
+  const doc=new Document({creator:'Unterrichtsentwurf-Werkstatt',title:e.titel||'Unterrichtsentwurf',styles:{default:{document:{run:{font:'Calibri',size:22},paragraph:{spacing:{line:300,after:120}}}}},sections:secs});
+  return Packer.toBlob(doc);
+}
+async function saveDocx(){
+  const e=S.cur;if(!e)return;
+  if(!DL&&window.claude?.use)DL=await window.claude.use('downloads').catch(()=>null);
+  if(!DL&&LOCAL)DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+  if(!DL){toast('Speichern geht hier nicht – nutze „Für Word kopieren“.');return}
+  const b=$('#b-docx'),lab=b.innerHTML;b.disabled=true;b.textContent='Wird erstellt …';
+  try{
+    const blob=await makeDocx(e);
+    const name=('Unterrichtsentwurf – '+(e.titel||'Entwurf')).replace(/[\\/:*?"<>|]+/g,' ').slice(0,120)+'.docx';
+    await DL.save({filename:name,data:blob});
+    toast('Word-Datei gespeichert.');
+  }catch(x){
+    const c=x&&x.code;
+    if(c==='declined')toast('Speichern abgebrochen.');
+    else if(c==='unavailable'||c==='host_unavailable'||c==='not_granted'){DL=null;b.hidden=true;toast('Speichern geht hier nicht – nutze „Für Word kopieren“.')}
+    else toast('Die Word-Datei konnte nicht erstellt werden. Nutze „Für Word kopieren“.');
+  }finally{b.disabled=false;b.innerHTML=lab}
+}
+
+/* ---------- saved list ---------- */
+function renderSaved(){
+  const arr=Object.values(L.drafts).sort((a,b)=>(b.updated||0)-(a.updated||0));
+  $('#g-note').textContent=COL?'Deine Entwürfe liegen in deinem Claude-Konto und sind auf jedem Gerät da.':'Deine Entwürfe werden in diesem Browser gespeichert. Für eine sichere Kopie: „Für Word kopieren“ oder als Word-Datei speichern.';
+  $('#g-list').innerHTML=arr.length?arr.map(e=>{const f=e.form||{};return `<article class="saved">
+    <h3>${esc(e.titel||'Ohne Titel')}</h3>
+    <p class="small">${esc([fachName(f),f.stufe,(f.dauer||45)+' Min.',modsOf(e).join(' + ')].filter(Boolean).join(' · '))}<br>zuletzt ${esc(when(e.updated))}</p>
+    <div class="prog" title="${STRIP.filter(k=>filled(e,k)).length} von 7 Abschnitten">${STRIP.map(k=>`<i class="${filled(e,k)?'on':''}"></i>`).join('')}</div>
+    <div class="iact"><button type="button" class="pri" data-open="${esc(e.id)}">Öffnen</button><button type="button" data-del="${esc(e.id)}">Löschen</button></div>
+  </article>`}).join(''):`<div class="ghost" style="grid-column:1/-1"><div><p><b>Noch keine Entwürfe.</b><br>Sobald du eine Idee ausarbeitest, erscheint der Entwurf hier.</p><a class="btn pri" href="#ideen">Zu den Ideen</a></div></div>`;
+}
+async function initDb(){
+  try{
+    if(!window.claude?.use)return;
+    const[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!db||!user||typeof user.id!=='function')return;
+    const uid=await user.id();if(!uid)return;
+    const col=db.collection('data/users/'+uid+'/entwuerfe');
+    const snap=await col.get();
+    const seen=new Set();
+    for(const d of snap.docs){
+      const x=d.data();if(!x||!x.id)continue;seen.add(x.id);
+      const have=L.drafts[x.id];
+      if(!have||(have.updated||0)<(x.updated||0)){
+        L.drafts[x.id]=clean(x);
+        if(S.cur&&S.cur.id===x.id&&!CTL.size){S.cur=L.drafts[x.id];renderDraft()}
+      }
+    }
+    COL=col;lsSave();
+    for(const x of Object.values(L.drafts))if(!seen.has(x.id))col.doc(x.id).set(clean(x)).catch(()=>{});
+    if(document.body.dataset.v==='gespeichert')renderSaved();
+  }catch(x){COL=null}
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['ideen','entwurf','gespeichert'];
+function route(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'ideen';
+  document.body.dataset.v=v;
+  for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
+  for(const a of $$('.tabs a'))a.setAttribute('aria-current',a.dataset.v===v?'page':'false');
+  if(v==='gespeichert')renderSaved();
+}
+function go(v){if(location.hash.slice(1)!==v)location.hash=v;else route();window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* ---------- events ---------- */
+$('#rahmen').addEventListener('submit',ev=>{ev.preventDefault();genIdeas(false)});
+$('#rahmen').addEventListener('input',()=>{$('#l-fachfrei').hidden=$('#f-fach').value!=='anders';$('#exform').hidden=true;L.exform=false;clearTimeout(formT);formT=setTimeout(saveForm,400)});
+$('#rahmen').addEventListener('change',()=>{$('#l-fachfrei').hidden=$('#f-fach').value!=='anders';saveForm()});
+$('#chips').addEventListener('click',ev=>{const c=ev.target.closest('button[data-c]');if(!c)return;const t=$('#f-gruppe');t.value=(t.value.trim()?t.value.trimEnd()+'\n':'')+'- '+c.dataset.c;t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()});
+$('#b-mehr').addEventListener('click',()=>genIdeas(true));
+$('#b-istop').addEventListener('click',()=>{if(ICTL)ICTL.abort()});
+$('#i-list').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-act]');if(!b)return;
+  const it=IDEAS[+b.dataset.i];if(!it)return;
+  if(b.dataset.act==='pin'){it.pin=!it.pin;renderIdeas(!!ICTL);L.ideas=IDEAS;lsSave()}
+  else if(b.dataset.act==='use')startDraft(it);
+});
+$('#b-own').addEventListener('click',()=>{
+  const t=$('#o-titel').value.trim(),x=$('#o-text').value.trim();
+  if(!t&&!x){$('#o-titel').focus();return}
+  startDraft({titel:t||'Eigene Idee',stundenfrage:'',ablauf:x});
+  $('#o-titel').value='';$('#o-text').value='';$('.own').open=false;
+});
+function startDraft(idea){
+  saveForm();
+  const e=newDraft(idea);
+  L.drafts[e.id]=e;lsSave();pushDb(e);
+  openDraft(e);go('entwurf');
+  writeAll();
+}
+$('#b-all').addEventListener('click',writeAll);
+$('#b-stop').addEventListener('click',()=>{abortAll()});
+$('#b-copy').addEventListener('click',copyWord);
+$('#b-docx').addEventListener('click',saveDocx);
+$('#e-titel').addEventListener('input',ev=>{if(!S.cur)return;S.cur.titel=ev.target.value;save()});
+$('#e-frage').addEventListener('input',ev=>{if(!S.cur)return;S.cur.stundenfrage=ev.target.value;save()});
+for(const k of['name','datum','schule','klasse','mentor','dozent'])$('#d-'+k).addEventListener('input',ev=>{if(!S.cur)return;S.cur.deck[k]=ev.target.value;save()});
+$('#strip').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){const el=$('#s-'+b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+$('#secs').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-act]');if(!b||!S.cur)return;
+  const k=b.dataset.k,a=b.dataset.act,e=S.cur;
+  if(a==='gen')gen(k).then(ok=>secDone(k,ok));
+  else if(a==='edit'){
+    if(EDIT.has(k)){EDIT.delete(k);save()}else{EDIT.add(k);REV.delete(k)}
+    paintSec(k);
+    if(EDIT.has(k)){const t=$('#b-'+k+' textarea, #b-'+k+' [contenteditable]');if(t)t.focus()}
+  }
+  else if(a==='revopen'){if(REV.has(k))REV.delete(k);else REV.add(k);paintSec(k);if(REV.has(k))$('#r-'+k).focus()}
+  else if(a==='rev'){const inp=$('#r-'+k);gen(k,inp.value.trim()).then(ok=>{if(ok)inp.value='';secDone(k,ok)})}
+  else if(a==='addrow'){const sk=e.sec.skizze,last=sk.phasen[sk.phasen.length-1];const v=last?last.bis:0;sk.phasen.push({von:v,bis:v+5,phase:'',verlauf:'',sozialform:'',medien:'',ueberlegungen:'',tz:''});save();paintSec('skizze')}
+  else if(a==='delrow'){e.sec.skizze.phasen.splice(+b.dataset.r,1);save();paintSec('skizze')}
+});
+$('#secs').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('.rev input')){ev.preventDefault();const k=ev.target.id.slice(2);const btn=$(`#s-${k} [data-act=rev]`);if(btn)btn.click()}});
+$('#secs').addEventListener('input',ev=>{
+  const t=ev.target,e=S.cur;if(!e)return;
+  if(t.id==='n-notes'){e.notes=t.value;save();return}
+  if(t.matches('textarea.edit')){e.sec[t.dataset.k]=t.value;t.style.height='auto';t.style.height=Math.max(320,t.scrollHeight+8)+'px';save();return}
+  const sk=e.sec.skizze;if(!sk)return;
+  if(t.dataset.f){
+    const p=sk.phasen[+t.dataset.r];if(!p)return;
+    const val=t.innerText.replace(/\n$/,'');
+    if(t.dataset.f==='zeit'){const m=val.match(/(\d+)\D+(\d+)/);if(m){p.von=+m[1];p.bis=+m[2]}}
+    else p[t.dataset.f]=val;
+    save();
+  }else if(t.dataset.tz!=null){const z=sk.teilziele[+t.dataset.tz];if(z){z.text=t.innerText.trim();save()}}
+  else if(t.dataset.s){sk[t.dataset.s]=t.innerText.trim();save()}
+});
+$('#g-list').addEventListener('click',ev=>{
+  const o=ev.target.closest('[data-open]'),d=ev.target.closest('[data-del]');
+  if(o){const e=L.drafts[o.dataset.open];if(e){openDraft(e);go('entwurf')}}
+  if(d){
+    if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='Wirklich löschen?';setTimeout(()=>{if(d.isConnected){d.classList.remove('sure');d.textContent='Löschen'}},4000);return}
+    const id=d.dataset.del;
+    if(S.cur&&S.cur.id===id){abortAll();S.cur=null;renderDraft()}
+    delete L.drafts[id];lsSave();
+    if(COL)COL.doc(id).delete().catch(()=>{});
+    renderSaved();toast('Entwurf gelöscht.');
+  }
+});
+
+/* ---------- start ---------- */
+function start(data){
+  if(data&&data.L&&typeof data.L==='object'){L=data.L;L.drafts=L.drafts||{};if(Array.isArray(L.ideas)&&L.ideas.length)IDEAS=L.ideas}
+  if(L.form)fillForm(L.form);
+  else{fillForm({...EXFORM,anlass:season()});L.exform=true}
+  $('#exform').hidden=!L.exform;
+  renderIdeas(false);
+  const cid=data&&data.cur;
+  if(cid&&L.drafts[cid])openDraft(L.drafts[cid]);else renderDraft();
+  route();
+  if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({L:clean(L),cur:S.cur?S.cur.id:null}));
+  if(LOCAL){
+    $('#noai-t').textContent=NOAI_T();$('#noai').hidden=!!apiKey();
+    $('#b-docx').hidden=false;
+  }
+  else if(!window.claude.use){$('#noai').hidden=false}
+  else{
+    getSample().then(s=>{if(!s)$('#noai').hidden=false});
+    window.claude.use('downloads').then(d=>{if(d){DL=d;$('#b-docx').hidden=false}}).catch(()=>{});
+    initDb();
+  }
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
