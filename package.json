@@ -1,0 +1,20 @@
+{
+  "name": "entwurfswerkstatt",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Barrierearme Unterrichtsplanung für das Lehramtsstudium",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.cjs",
+    "format": "prettier --write src scripts tests"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.21.0",
+    "axe-core": "4.14.0",
+    "docx": "9.7.1",
+    "esbuild": "0.28.2",
+    "jszip": "3.10.2",
+    "playwright": "1.65.1",
+    "prettier": "3.9.9"
+  }
+}

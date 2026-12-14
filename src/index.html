@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b4531" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1f15" media="(prefers-color-scheme: dark)" />
+    <title>Entwurfswerkstatt · Unterricht planen</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4531'/%3E%3Cpath d='M16 27V15' stroke='%239fdcb0' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 19C10 19 6.5 14.5 6.5 8.5c6 0 9.5 4.5 9.5 10.5Z' fill='%239fdcb0'/%3E%3Cpath d='M16 16c0-5.2 3.5-8.7 9.5-8.7 0 5.2-3.5 8.7-9.5 8.7Z' fill='%23f4b73a'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Deine Werkstatt für Unterrichtsideen, differenzierte Stundenverläufe und ausführliche Unterrichtsentwürfe in der Sonderpädagogik."
+    />
+    <!-- style -->
+  </head>
+  <body data-v="ideen">
+    <a href="#hauptbereich" class="skip">Zum Inhalt</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#ideen">
+          <svg viewBox="0 0 42 39" width="42" height="39" aria-hidden="true">
+            <path d="M1 15Q12 15 19.5 22V37Q11 31 1 31Z" fill="#287051" />
+            <path d="M41 15Q30 15 22.5 22V37Q31 31 41 31Z" fill="#194b39" />
+            <path d="M21 21V13" stroke="#387f52" stroke-width="2.4" />
+            <path d="M20 17Q6 16 6 4Q20 4 20 17Z" fill="#71a474" />
+            <path d="M22 14Q22 1 35 1Q35 13 22 14Z" fill="#efa839" />
+          </svg>
+          Entwurfswerkstatt
+        </a>
+        <nav class="tabs" aria-label="Bereiche">
+          <a href="#ideen" data-v="ideen">
+            <i data-icon="bulb"></i>
+            Ideen
+          </a>
+          <a href="#entwurf" data-v="entwurf">
+            <i data-icon="file"></i>
+            Entwurf
+          </a>
+          <a href="#gespeichert" data-v="gespeichert">
+            <i data-icon="folder"></i>
+            Meine Entwürfe
+          </a>
+        </nav>
+        <button
+          type="button"
+          id="b-key"
+          class="keybtn"
+          aria-haspopup="dialog"
+          aria-controls="keypanel"
+          hidden
+        >
+          <i data-icon="settings"></i>
+          <span id="keylabel">KI einrichten</span>
+        </button>
+      </div>
+    </header>
+    <p id="storage-warning" class="wrap notice" role="alert" hidden></p>
+    <div id="noai" class="wrap notice" hidden>
+      Claude steht hier gerade nicht zur Verfügung. Du kannst alle Abschnitte selbst bearbeiten.
+    </div>
+    <dialog id="keypanel" aria-labelledby="keytitle">
+      <div class="khead">
+        <h2 id="keytitle">Claude einrichten</h2>
+        <button type="button" id="b-kclose" class="iconbtn quiet" aria-label="Schließen" data-close>
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <p>
+        Für neue KI-Ideen und Texte brauchst du einen eigenen
+        <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">
+          API-Schlüssel von Anthropic
+        </a>
+        . Die API ist kostenpflichtig.
+      </p>
+      <label for="k-key">API-Schlüssel</label>
+      <div class="krow">
+        <input
+          id="k-key"
+          type="password"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="sk-ant-…"
+        />
+        <button type="button" id="b-ksave" class="pri">Schlüssel prüfen</button>
+        <button type="button" id="b-kdel" hidden>Entfernen</button>
+      </div>
+      <p id="k-info" class="small"></p>
+      <p id="k-status" class="status" role="status"></p>
+      <fieldset class="models">
+        <legend>Modell</legend>
+        <div id="k-models" class="mgrid"></div>
+        <p class="small">
+          Richtpreise je Million Eingabe- und Ausgabetokens in US-Dollar. Die
+          <a
+            href="https://platform.claude.com/docs/en/models/pricing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrechnung von Anthropic
+          </a>
+          ist maßgeblich.
+        </p>
+      </fieldset>
+      <p class="small">
+        <span id="k-usage"></span>
+        <button type="button" id="b-kreset" class="quiet">Zähler zurücksetzen</button>
+      </p>
+      <p class="notice">
+        Bei KI-Anfragen gehen Stundenangaben und benötigte Textabschnitte an Anthropic. Verwende nur
+        anonymisierte Angaben. Deckblatt und Literaturverzeichnis bleiben aus den Anfragen heraus.
+      </p>
+      <div class="dialog-foot">
+        <button type="button" data-close id="k-done">Ohne KI weiterarbeiten</button>
+      </div>
+    </dialog>
+    <main id="hauptbereich" tabindex="-1">
+      <section id="v-ideen" class="view">
+        <div class="wrap">
+          <div class="hero">
+            <div>
+              <h1>
+                Unterricht planen
+                <svg class="rays" aria-hidden="true" viewBox="0 0 39 36">
+                  <path
+                    d="M4 17L9 3 M14 23L29 10 M21 32L35 29"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </h1>
+              <p>Von der ersten Idee zum Unterrichtsentwurf für deine Lerngruppe.</p>
+            </div>
+            <button type="button" class="quiet help" data-dialog="help" aria-haspopup="dialog">
+              <i data-icon="help"></i>
+              So geht’s
+            </button>
+          </div>
+          <div class="grid2">
+            <form id="rahmen" class="panel" autocomplete="off">
+              <div class="form-head">
+                <h2>
+                  <i data-icon="sliders"></i>
+                  Deine Stunde
+                </h2>
+                <button
+                  type="button"
+                  id="toggle-form"
+                  class="quiet"
+                  aria-expanded="true"
+                  aria-controls="form-fields"
+                >
+                  <span>Anpassen</span>
+                  <i data-icon="chevron"></i>
+                </button>
+                <button type="button" id="clear-form" class="quiet" title="Formular leeren">
+                  <i data-icon="reset"></i>
+                  <span>Leeren</span>
+                </button>
+              </div>
+              <p id="form-summary" class="small"></p>
+              <div class="mobile-start">
+                <button type="button" class="outline" data-dialog="own-dialog" aria-haspopup="dialog">
+                  <i data-icon="plus"></i>
+                  Eigene Idee
+                </button>
+                <button type="submit" class="pri" id="mobile-ideas">
+                  <i data-icon="sparkles"></i>
+                  Ideen finden
+                </button>
+              </div>
+              <div id="form-fields">
+                <div class="row2">
+                  <label>
+                    Fach
+                    <select id="f-fach">
+                      <option>Sachunterricht</option>
+                      <option>BNT</option>
+                      <option>Biologie</option>
+                      <option>AES</option>
+                      <option>Deutsch</option>
+                      <option>Mathematik</option>
+                      <option>Kunst</option>
+                      <option>Musik</option>
+                      <option>Sport</option>
+                      <option value="anders">Anderes Fach …</option>
+                    </select>
+                  </label>
+                  <label>
+                    Stufe
+                    <select id="f-stufe">
+                      <option>Grundstufe</option>
+                      <option>Hauptstufe</option>
+                      <option>Berufsschulstufe</option>
+                    </select>
+                  </label>
+                </div>
+                <label id="l-fachfrei" hidden>
+                  Welches Fach?
+                  <input id="f-fachfrei" placeholder="z. B. Englisch" />
+                </label>
+                <label>
+                  Thema oder Interesse
+                  <input id="f-thema" placeholder="z. B. Igel, Kresse, Wasser" />
+                </label>
+                <div class="row3">
+                  <label>
+                    Dauer
+                    <select id="f-dauer">
+                      <option value="45">45 Min.</option>
+                      <option value="60">60 Min.</option>
+                      <option value="90">90 Min.</option>
+                    </select>
+                  </label>
+                  <label>
+                    Anzahl
+                    <input
+                      id="f-anzahl"
+                      type="number"
+                      aria-label="Anzahl der Schüler*innen"
+                      min="1"
+                      inputmode="numeric"
+                      placeholder="Anzahl"
+                    />
+                  </label>
+                  <label>
+                    Alter
+                    <input id="f-alter" placeholder="8–11 Jahre" />
+                  </label>
+                </div>
+                <div class="group-label">
+                  <label for="f-gruppe">Lerngruppe</label>
+                  <button
+                    type="button"
+                    class="quiet"
+                    id="b-chips"
+                    aria-expanded="false"
+                    aria-controls="chips"
+                  >
+                    <i data-icon="plus"></i>
+                    Merkmale
+                  </button>
+                </div>
+                <div class="chips" id="chips" hidden></div>
+                <textarea
+                  id="f-gruppe"
+                  rows="4"
+                  aria-describedby="privacy"
+                  placeholder="Was hilft beim Lernen? Welche Interessen, Vorerfahrungen und Kommunikationswege gibt es?"
+                ></textarea>
+                <p id="privacy" class="small">
+                  <i data-icon="shield"></i>
+                  Nur anonymisierte Angaben verwenden.
+                </p>
+                <details class="more" id="more-f">
+                  <summary>
+                    <i data-icon="chevron"></i>
+                    Weitere Angaben
+                  </summary>
+                  <label>
+                    Einordnung in die Unterrichtsreihe
+                    <textarea
+                      id="f-reihe"
+                      rows="3"
+                      placeholder="Was wurde schon erarbeitet? Was folgt nach dieser Stunde?"
+                    ></textarea>
+                  </label>
+                  <label>
+                    Raum, Material und Unterstützung
+                    <input id="f-ort" placeholder="z. B. Schulküche, zweite Lehrkraft" />
+                  </label>
+                  <label>
+                    Jahreszeit oder Anlass
+                    <input id="f-anlass" placeholder="z. B. Herbst, Projektwoche" />
+                  </label>
+                  <label>
+                    KI-Ausarbeitung
+                    <select id="f-tier">
+                      <option value="complex">Gründlich</option>
+                      <option value="default">Zügig</option>
+                    </select>
+                  </label>
+                </details>
+                <button type="submit" id="b-ideen" class="pri">
+                  <i data-icon="sparkles"></i>
+                  <span>Ideen finden</span>
+                </button>
+                <p class="small" id="exform" hidden>Du kannst alle Beispielangaben ändern.</p>
+              </div>
+            </form>
+            <div class="gallery">
+              <div class="ihead">
+                <h2 id="ideas-title">Beispielideen</h2>
+                <div class="filters" role="group" aria-label="Ideen filtern">
+                  <button type="button" id="filter-all" aria-pressed="true">Alle</button>
+                  <button type="button" id="filter-pins" aria-pressed="false">
+                    <i data-icon="bookmark"></i>
+                    Gemerkt
+                    <span id="pin-count"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="live-row">
+                <p id="i-status" class="status" aria-live="polite"></p>
+                <button type="button" id="b-istop" hidden>Stopp</button>
+              </div>
+              <div id="i-list" class="cards"></div>
+              <div class="more-ideas">
+                <button type="button" id="b-examples" hidden>Beispiele anzeigen</button>
+                <button type="button" id="b-mehr" hidden>
+                  <i data-icon="sparkles"></i>
+                  Mehr Ideen
+                </button>
+              </div>
+              <div class="own">
+                <svg class="notebook" viewBox="0 0 84 78" aria-hidden="true">
+                  <g
+                    transform="rotate(-10 41 37)"
+                    stroke="#235940"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <rect x="14" y="12" width="44" height="58" rx="4" fill="#80a98b" />
+                    <rect x="12" y="9" width="43" height="57" rx="4" fill="#fffcf2" />
+                    <path d="M19 11V64" stroke="#a3bf9e" stroke-width="1.5" />
+                    <path
+                      d="M9 17h7m-7 9h7m-7 9h7m-7 9h7m-7 9h7m-7 8h7M25 25h21m-21 8h21m-21 8h16m-16 8h10"
+                      fill="none"
+                    />
+                  </g>
+                  <g
+                    transform="rotate(32 58 45)"
+                    stroke="#235940"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M51 12Q51 9 54 9H60Q63 9 63 12V58L57 70L51 58Z" fill="#ffc65f" />
+                    <path d="M51 16H63V22H51Z" fill="#fffdf3" />
+                    <path d="M51 58L57 70L63 58Z" fill="#ffe5ab" />
+                    <path d="M55 65H59L57 70Z" fill="#235940" />
+                    <path d="M57 23V56" stroke-width="1.2" />
+                  </g>
+                </svg>
+                <div>
+                  <h3>Schon eine eigene Idee?</h3>
+                  <p>Starte direkt mit deinem eigenen Stundenentwurf.</p>
+                </div>
+                <button type="button" data-dialog="own-dialog" class="outline" aria-haspopup="dialog">
+                  <i data-icon="plus"></i>
+                  Eigene Idee
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <dialog id="own-dialog" aria-labelledby="own-title">
+        <form id="own-form" autocomplete="off">
+          <div class="khead">
+            <h2 id="own-title">Eigene Idee</h2>
+            <button type="button" data-close class="quiet iconbtn" aria-label="Schließen">
+              <i data-icon="x"></i>
+            </button>
+          </div>
+          <p id="own-note" class="small"></p>
+          <label>
+            Titel der Stunde
+            <input id="o-titel" placeholder="z. B. Wir säen Kresse" autofocus />
+          </label>
+          <label>
+            Unterrichtsidee
+            <textarea
+              id="o-text"
+              rows="4"
+              placeholder="Was sollen die Schüler*innen ausprobieren oder herausfinden?"
+            ></textarea>
+          </label>
+          <div class="dialog-foot">
+            <button type="button" data-close>Abbrechen</button>
+            <button type="submit" id="b-own" class="pri">
+              Entwurf anlegen
+              <i data-icon="arrow"></i>
+            </button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="idea-details" aria-labelledby="detail-title"></dialog>
+      <dialog id="help" aria-labelledby="help-title">
+        <div class="khead">
+          <h2 id="help-title">So geht’s</h2>
+          <button type="button" class="quiet iconbtn" data-close aria-label="Schließen">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <h3>1. Stunde vorbereiten</h3>
+        <p>
+          Passe die Beispielangaben an oder wähle „Leeren“. Beschreibe, was den Lernenden hilft. Lass
+          Namen, Diagnosen und andere erkennbare Angaben weg.
+        </p>
+        <h3>2. Idee auswählen</h3>
+        <p>
+          Die drei Vogelbeispiele enthalten bereits einen Stundenverlauf. Mit „Zur Skizze“ erreichst du
+          ihn und kannst ihn separat drucken. Mit „Eigene Idee“ legst du einen leeren Entwurf an. „Ideen
+          finden“ bittet Claude um weitere Vorschläge.
+        </p>
+        <h3>3. Entwurf ausarbeiten</h3>
+        <p>
+          Schreibe selbst oder nutze die KI für einzelne oder alle fehlenden Abschnitte. Prüfe Zeitplan,
+          fachliche Aussagen und Quellen. Ergänze die Reflexion erst nach der Stunde.
+        </p>
+        <h3>Orientierung für das Studium</h3>
+        <p>
+          Die Gliederung orientiert sich an der Didaktischen Rekonstruktion. Gleiche sie mit den Vorgaben
+          deines Seminars ab. Für den Förderschwerpunkt Geistige Entwicklung in Baden-Württemberg helfen
+          der
+          <a
+            href="https://www.ph-ludwigsburg.de/fileadmin/phlb/hochschule/fakultaet3/sonderpaed-foerderschwerpunkte/fsp-geist/Download_Dateien/ISP_Leitfaden_Stand_Juli_2025-2.pdf#page=2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ISP-Leitfaden der PH Ludwigsburg (2025)
+          </a>
+          und der
+          <a href="https://bildungsplaene-bw.de/25862154" target="_blank" rel="noopener noreferrer">
+            Bildungsplan 2022
+          </a>
+          .
+        </p>
+        <p class="small" id="storage-help"></p>
+        <div class="dialog-foot"><button type="button" data-close class="pri">Verstanden</button></div>
+      </dialog>
+      <section id="v-entwurf" class="view" hidden>
+        <div class="wrap">
+          <div id="e-empty" class="empty">
+            <h1>Noch kein Entwurf geöffnet</h1>
+            <p>Wähle eine Stundenidee aus oder öffne einen gespeicherten Entwurf.</p>
+            <ol>
+              <li>
+                <b>1. Sachanalyse</b>
+                <br />
+                Was ist der fachliche Kern und welche Quellen stützen ihn?
+              </li>
+              <li>
+                <b>2. Didaktische Rekonstruktion</b>
+                <br />
+                Welche Voraussetzungen bringt die Gruppe mit? Welche Lernziele und Zugänge passen dazu?
+              </li>
+              <li>
+                <b>3. Unterrichtsskizze</b>
+                <br />
+                Wie verteilen sich die Phasen und Teilziele auf die Zeit?
+              </li>
+              <li>
+                <b>4. Reflexion</b>
+                <br />
+                Was ist tatsächlich geschehen und was würdest du ändern?
+              </li>
+            </ol>
+            <div class="btns">
+              <a class="btn pri" href="#ideen">Zu den Ideen</a>
+              <a class="btn" href="#gespeichert">Meine Entwürfe</a>
+            </div>
+          </div>
+          <div id="e-main" hidden>
+            <div class="ehead">
+              <div class="eyebrow">
+                <h1>Unterrichtsentwurf</h1>
+                <span id="save-state" class="small"></span>
+              </div>
+              <textarea
+                id="e-titel"
+                class="big"
+                rows="1"
+                aria-label="Thema der Stunde"
+                placeholder="Thema der Stunde"
+              ></textarea>
+              <div class="meta-row">
+                <p class="meta" id="e-meta"></p>
+                <button type="button" class="quiet" id="b-to-sketch" hidden>
+                  Zur Skizze
+                  <i data-icon="chevron"></i>
+                </button>
+              </div>
+            </div>
+            <div class="setup sheet">
+              <label class="question">
+                Stundenfrage
+                <input
+                  id="e-frage"
+                  class="frage-in"
+                  placeholder="Was sollen die Schüler*innen herausfinden?"
+                />
+              </label>
+              <div class="setup-details">
+                <details class="deck" id="e-conditions">
+                  <summary>
+                    <i data-icon="sliders"></i>
+                    Stundenangaben
+                  </summary>
+                  <div class="row2">
+                    <label>
+                      Fach
+                      <input id="e-fach" />
+                    </label>
+                    <label>
+                      Stufe
+                      <select id="e-stufe">
+                        <option>Grundstufe</option>
+                        <option>Hauptstufe</option>
+                        <option>Berufsschulstufe</option>
+                      </select>
+                    </label>
+                    <label>
+                      Dauer
+                      <select id="e-dauer">
+                        <option value="45">45 Min.</option>
+                        <option value="60">60 Min.</option>
+                        <option value="90">90 Min.</option>
+                      </select>
+                    </label>
+                    <label>
+                      Anzahl der Schüler*innen
+                      <input id="e-anzahl" type="number" min="1" />
+                    </label>
+                    <label>
+                      Alter
+                      <input id="e-alter" />
+                    </label>
+                  </div>
+                  <label>
+                    Unterrichtsidee
+                    <textarea id="e-ablauf" rows="3" placeholder="Was ist geplant?"></textarea>
+                  </label>
+                  <label>
+                    Einordnung in die Unterrichtsreihe
+                    <textarea
+                      id="e-reihe"
+                      rows="3"
+                      placeholder="Was ging voraus? Welche Stunde schließt sich an?"
+                    ></textarea>
+                  </label>
+                  <label>
+                    Lerngruppe und Lernvoraussetzungen
+                    <textarea
+                      id="e-gruppe"
+                      rows="3"
+                      placeholder="Nur anonymisierte Angaben verwenden."
+                    ></textarea>
+                  </label>
+                  <div class="row2">
+                    <label>
+                      Raum, Material und Unterstützung
+                      <input id="e-ort" />
+                    </label>
+                    <label>
+                      Jahreszeit oder Anlass
+                      <input id="e-anlass" />
+                    </label>
+                  </div>
+                  <p class="small">
+                    Änderungen gelten für diesen Entwurf und künftige KI-Anfragen. Bereits ausgearbeitete
+                    Abschnitte bleiben erhalten.
+                  </p>
+                </details>
+                <details class="deck" id="e-cover">
+                  <summary>
+                    <i data-icon="file"></i>
+                    Deckblatt
+                  </summary>
+                  <div class="row2">
+                    <label>
+                      Name
+                      <input id="d-name" />
+                    </label>
+                    <label>
+                      Datum der Stunde
+                      <input id="d-datum" placeholder="z. B. 19.01.2027" />
+                    </label>
+                    <label>
+                      Schule
+                      <input id="d-schule" />
+                    </label>
+                    <label>
+                      Klasse
+                      <input id="d-klasse" />
+                    </label>
+                    <label>
+                      Ausbildungslehrkraft
+                      <input id="d-mentor" />
+                    </label>
+                    <label>
+                      Dozent*in
+                      <input id="d-dozent" />
+                    </label>
+                  </div>
+                </details>
+                <details class="deck" id="e-sources">
+                  <summary>
+                    <i data-icon="bookmark"></i>
+                    Literatur
+                  </summary>
+                  <label>
+                    Verwendete Quellen
+                    <textarea
+                      id="e-literatur"
+                      rows="5"
+                      placeholder="Eine geprüfte Quelle pro Zeile"
+                    ></textarea>
+                  </label>
+                  <p class="small">
+                    Nur diese Einträge erscheinen im Literaturverzeichnis. Prüfe, ob die Belege im Text
+                    dazu passen.
+                  </p>
+                  <details class="references">
+                    <summary>Literaturhinweise zur Biologiedidaktik</summary>
+                    <p class="small">
+                      Nutze die Links zur Recherche. Übernimm nur Werke, die du selbst gelesen und
+                      zitiert hast. Prüfe die verwendete Auflage, Seitenzahlen und den Zitierstil deines
+                      Seminars.
+                    </p>
+                    <ul>
+                      <li>
+                        <a
+                          href="https://www.friedrich-verlag.de/shop/fachdidaktik-biologie-63017"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Gropengießer und Harms (Hrsg.) · Fachdidaktik Biologie
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://katalog.slub-dresden.de/id/0-1855320002"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Hammann und Asshoff · Schülervorstellungen im Biologieunterricht
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.friedrich-verlag.de/shop/biologie-unterrichten-mit-alltagsvorstellungen-31068"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Kattmann (Hrsg.) · Biologie unterrichten mit Alltagsvorstellungen
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.fachportal-paedagogik.de/literatur/vollanzeige.html?FId=3399518"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Schaal, Meissner und Schaal · Reflexive Unterrichtspraxis in der
+                          Lehrkräftebildung
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://www.cornelsen.de/produkte/scriptor-praxis-biologie-unterrichten-planen-durchfuehren-reflektieren-6-ueberarbeitete-auflage-sekundarstufe-i-und-ii-buch-9783589167180"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Weitzel und Schaal (Hrsg.) · Biologie unterrichten
+                        </a>
+                      </li>
+                    </ul>
+                  </details>
+                </details>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" id="b-all" class="pri">
+                <i data-icon="sparkles"></i>
+                <span>Mit KI ausarbeiten</span>
+              </button>
+              <button type="button" id="b-stop" class="sun" hidden>Stopp</button>
+              <span class="grow"></span>
+              <button type="button" id="b-copy">
+                <i data-icon="copy"></i>
+                Kopieren
+              </button>
+              <button type="button" id="b-print">
+                <i data-icon="print"></i>
+                Drucken
+              </button>
+              <button type="button" id="b-docx" hidden>
+                <i data-icon="download"></i>
+                Word-Datei
+              </button>
+            </div>
+            <p id="e-status" class="status" aria-live="polite"></p>
+            <ol id="strip" class="strip" aria-label="Zum Abschnitt springen"></ol>
+            <details class="review">
+              <summary id="review-label">Entwurf prüfen</summary>
+              <ul id="review-list"></ul>
+              <p class="small">
+                Prüfe fachliche Aussagen und Belege selbst. Ergänze
+                <mark>[markierte Stellen]</mark>
+                und gleiche die Planung mit deiner Lerngruppe und den Seminarvorgaben ab.
+              </p>
+            </details>
+            <div id="secs"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-gespeichert" class="view" hidden>
+        <div class="wrap">
+          <div class="ihead">
+            <h1>Meine Entwürfe</h1>
+            <a href="#ideen" class="btn pri">
+              <i data-icon="plus"></i>
+              Neue Stunde
+            </a>
+          </div>
+          <p id="g-note" class="small"></p>
+          <div id="g-list" class="cards"></div>
+        </div>
+      </section>
+    </main>
+    <div id="print-only"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- app -->
+  </body>
+</html>
